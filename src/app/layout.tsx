@@ -10,6 +10,7 @@ const inter = Inter({ subsets: ['latin'], variable: '--font-inter' })
 const notoKannada = Noto_Sans_Kannada({ subsets: ['kannada'], weight: ['400', '600', '700'], variable: '--font-noto-kn' })
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://www.atrivextech.com'),
   title: 'Atrivex Technology - AI-Enabled Software Development & Solutions',
   description: 'Leading technology company specializing in AI-enabled software development, intelligent automation, cloud services, and digital transformation.',
   keywords: ['AI solutions', 'AI-enabled software', 'software development', 'cloud services', 'digital transformation', 'web development', 'intelligent automation'],
@@ -29,6 +30,14 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        {/* Apply the saved theme before first paint so dark-mode visitors don't see a white flash. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: "try{if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}",
+          }}
+        />
+      </head>
       <body className={`${inter.variable} ${notoKannada.variable} font-sans`}>
         <ThemeProvider>
           <LanguageProvider>

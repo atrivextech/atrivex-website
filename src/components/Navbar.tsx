@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { FiMenu, FiX, FiMoon, FiSun } from 'react-icons/fi'
@@ -12,6 +12,14 @@ export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false)
   const { theme, toggleTheme } = useTheme()
   const { t } = useLanguage()
+  const [scrolled, setScrolled] = useState(false)
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8)
+    onScroll()
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [])
 
   const navLinks = [
     { href: '/', label: t.nav.home },
@@ -22,7 +30,11 @@ export default function Navbar() {
   ]
 
   return (
-    <nav className="fixed w-full z-50 bg-white/90 dark:bg-gray-900/90 backdrop-blur-sm border-b border-gray-200 dark:border-gray-800">
+    <nav
+      className={`fixed w-full z-50 bg-white/85 dark:bg-gray-900/85 backdrop-blur-md border-b transition-shadow ${
+        scrolled ? 'border-gray-200 dark:border-gray-800 shadow-sm' : 'border-transparent dark:border-gray-800/50'
+      }`}
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           <Link href="/" className="flex items-center gap-2">
@@ -59,9 +71,17 @@ export default function Navbar() {
           <div className="md:hidden flex items-center gap-2">
             <LanguageSwitcher />
             <button
+              onClick={toggleTheme}
+              className="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition"
+              aria-label="Toggle theme"
+            >
+              {theme === 'light' ? <FiMoon size={20} /> : <FiSun size={20} />}
+            </button>
+            <button
               onClick={() => setIsOpen(!isOpen)}
               className="p-2"
               aria-label="Toggle menu"
+              aria-expanded={isOpen}
             >
               {isOpen ? <FiX size={24} /> : <FiMenu size={24} />}
             </button>

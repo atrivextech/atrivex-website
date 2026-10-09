@@ -5,6 +5,9 @@ import Image from 'next/image'
 import { getProductBySlug } from '@/lib/products'
 import { useLanguage } from '@/contexts/LanguageContext'
 import { notFound } from 'next/navigation'
+import { FaGooglePlay } from 'react-icons/fa'
+import { FiExternalLink } from 'react-icons/fi'
+import PhoneMockup from './PhoneMockup'
 
 const statusColors: Record<string, string> = {
   live: 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400',
@@ -25,8 +28,13 @@ export default function ProductDetailContent({ slug }: { slug: string }) {
     beta: t.products.statusBeta,
     'coming-soon': t.products.statusComingSoon,
   }
-  const ctaDescription = product.externalUrl
-    ? `${product.name} is now available to install from Google Play.`
+  const hasLiveLinks = Boolean(product.externalUrl || product.playStoreUrl)
+  const ctaDescription = hasLiveLinks
+    ? product.externalUrl && product.playStoreUrl
+      ? `${product.name} is live — sign up on the web or install the Android app from Google Play.`
+      : product.externalUrl
+        ? `${product.name} is live and ready to use.`
+        : `${product.name} is now available to install from Google Play.`
     : product.status === 'coming-soon'
       ? t.products.waitlistDesc
       : t.products.demoDesc
@@ -42,7 +50,7 @@ export default function ProductDetailContent({ slug }: { slug: string }) {
 
         <div className="bg-white dark:bg-gray-900 rounded-3xl shadow-lg overflow-hidden">
           <div className="h-3 bg-gradient-to-r from-primary-600 to-accent-500" />
-          <div className="p-10 md:p-14">
+          <div className="p-6 sm:p-10 md:p-14">
             <div className="flex flex-col md:flex-row md:items-start gap-6 mb-8">
               {product.logo ? (
                 <div className="w-20 h-20 rounded-2xl overflow-hidden flex-shrink-0">
@@ -66,12 +74,26 @@ export default function ProductDetailContent({ slug }: { slug: string }) {
                 <p className="text-xl text-primary-600 dark:text-primary-400 font-medium">
                   {product.tagline}
                 </p>
+                {product.launchDate && (
+                  <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">Launched {product.launchDate}</p>
+                )}
               </div>
             </div>
 
             <p className="text-gray-600 dark:text-gray-400 text-lg leading-relaxed mb-10">
               {product.longDescription}
             </p>
+
+            {/* Screenshots */}
+            {product.screenshots && product.screenshots.length > 0 && (
+              <div className="mb-12 -mx-4 rounded-2xl bg-gradient-to-br from-slate-100 to-blue-50 px-4 py-10 dark:from-gray-800 dark:to-gray-800/60 sm:mx-0 sm:px-8">
+                <div className="mx-auto grid max-w-3xl grid-cols-2 gap-5 sm:grid-cols-4">
+                  {product.screenshots.map((shot) => (
+                    <PhoneMockup key={shot.src} src={shot.src} alt={shot.alt} className="w-full" />
+                  ))}
+                </div>
+              </div>
+            )}
 
             {/* Features */}
             <div className="mb-10">
@@ -115,19 +137,39 @@ export default function ProductDetailContent({ slug }: { slug: string }) {
               <p className="text-gray-600 dark:text-gray-400 mb-6 max-w-lg mx-auto">
                 {ctaDescription}
               </p>
-              {product.externalUrl ? (
-                <a
-                  href={product.externalUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center rounded-lg bg-primary-600 px-8 py-3 text-white hover:bg-primary-700 transition font-medium"
-                >
-                  {product.externalLabel ?? 'Open App'}
-                </a>
+              {hasLiveLinks ? (
+                <div className="flex flex-col items-center justify-center gap-3 sm:flex-row">
+                  {product.externalUrl && (
+                    <a
+                      href={product.externalUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-2 rounded-xl bg-primary-600 px-8 py-3 text-white hover:bg-primary-700 transition font-semibold"
+                    >
+                      {product.externalLabel ?? 'Open App'}
+                      <FiExternalLink size={16} />
+                    </a>
+                  )}
+                  {product.playStoreUrl && (
+                    <a
+                      href={product.playStoreUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={
+                        product.externalUrl
+                          ? 'inline-flex items-center justify-center gap-2 rounded-xl border border-gray-300 bg-white px-8 py-3 text-gray-900 hover:bg-gray-50 transition font-semibold dark:border-gray-600 dark:bg-gray-900 dark:text-white dark:hover:bg-gray-800'
+                          : 'inline-flex items-center justify-center gap-2 rounded-xl bg-primary-600 px-8 py-3 text-white hover:bg-primary-700 transition font-semibold'
+                      }
+                    >
+                      <FaGooglePlay size={16} />
+                      View on Google Play
+                    </a>
+                  )}
+                </div>
               ) : (
                 <Link
                   href="/contact"
-                  className="inline-flex items-center justify-center rounded-lg bg-primary-600 px-8 py-3 text-white hover:bg-primary-700 transition font-medium"
+                  className="inline-flex items-center justify-center rounded-xl bg-primary-600 px-8 py-3 text-white hover:bg-primary-700 transition font-semibold"
                 >
                   {product.status === 'coming-soon' ? t.products.joinWaitlist : t.products.scheduleDemo}
                 </Link>

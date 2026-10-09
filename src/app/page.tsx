@@ -1,4 +1,5 @@
 import HeroSection from '@/components/HeroSection'
+import DoctorLyncLaunch from '@/components/DoctorLyncLaunch'
 import TrustBar from '@/components/TrustBar'
 import StatsBar from '@/components/StatsBar'
 import ServicesOverview from '@/components/ServicesOverview'
@@ -12,6 +13,7 @@ export default function Home() {
   return (
     <>
       <HeroSection />
+      <DoctorLyncLaunch />
       <TrustBar />
       <StatsBar />
       <ProductsShowcase />

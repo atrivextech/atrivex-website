@@ -12,8 +12,8 @@ const testimonials = [
     initials: 'RB',
   },
   {
-    quote: 'We needed a clinic management system that could scale from a single-doctor practice to a multi-branch chain. DocLync was designed with that exact growth path in mind.',
-    name: 'DocLync Early Access',
+    quote: 'We needed a clinic management system that could scale from a single-doctor practice to a multi-branch chain. DoctorLync was designed with that exact growth path in mind.',
+    name: 'DoctorLync Early Access',
     role: 'Healthcare SaaS — Karnataka',
     initials: 'DL',
   },

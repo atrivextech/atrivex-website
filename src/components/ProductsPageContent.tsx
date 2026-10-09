@@ -37,7 +37,7 @@ export default function ProductsPageContent() {
               href={`/products/${product.slug}`}
               className="group"
             >
-              <div className="bg-white dark:bg-gray-900 rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow h-full flex flex-col">
+              <div className="bg-white dark:bg-gray-900 rounded-2xl shadow-sm ring-1 ring-gray-200/70 dark:ring-gray-800 overflow-hidden hover:shadow-xl hover:-translate-y-1 transition duration-300 h-full flex flex-col">
                 <div className="h-2 bg-gradient-to-r from-primary-600 to-accent-500" />
                 <div className="p-8 flex flex-col flex-1">
                   <div className="flex items-center justify-between mb-4">

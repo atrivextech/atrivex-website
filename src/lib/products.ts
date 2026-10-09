@@ -14,31 +14,47 @@ export type Product = {
   category: string
   externalUrl?: string
   externalLabel?: string
+  playStoreUrl?: string
+  launchDate?: string
+  screenshots?: { src: string; alt: string }[]
 }
 
 export const products: Product[] = [
   {
-    slug: 'doclync',
-    name: 'DocLync',
+    slug: 'doctorlync',
+    name: 'DoctorLync',
     tagline: 'Clinic Management, Simplified',
-    description: 'A complete clinic management SaaS that a single doctor can set up in 30 minutes and a multi-branch chain can scale into.',
-    longDescription: 'DocLync replaces the patchwork of Google Sheets, WhatsApp groups, paper prescriptions, and desktop billing programs that most clinics run on today. It handles appointments, patient records, consultations, prescriptions, billing, lab integrations, telemedicine, and analytics — all from one platform. Multi-tenant by design, HIPAA-aware, and built for the Indian healthcare market.',
+    description: 'Appointments, prescriptions, lab results, billing and video consultations in one platform — built for Indian clinics. Now live on the web and Google Play.',
+    longDescription: 'DoctorLync replaces the patchwork of WhatsApp groups, paper prescriptions, spreadsheets and desktop billing programs that most clinics run on today. A single doctor can set it up in an afternoon; a multi-doctor practice or small hospital can grow into it with separate calendars, a shared front desk, and role-based access for reception, billing, lab and helpers. Patients use the same Android app to book with their clinic, join video consultations and keep their prescriptions. Every plan starts with a 15-day free trial.',
     icon: FiActivity,
+    logo: '/images/products/doctorlync.png',
     features: [
-      'Appointment scheduling & queue management',
-      'Electronic health records & clinical notes',
-      'Digital prescriptions with pharmacy sharing',
-      'Billing, payments & insurance claims',
-      'Lab & diagnostic integrations',
-      'Telemedicine / video consultations',
-      'Patient mobile app with reminders',
-      'Multi-branch & multi-doctor support',
-      'Waiting-room TV display',
-      'Owner dashboard & analytics',
+      'Appointments, walk-in tokens & live queue',
+      'Digital prescriptions on your letterhead, with a drug database',
+      'Drug interaction, allergy & duplicate checks',
+      'Patient records on a single visit timeline',
+      'Lab orders & results, with patient notification',
+      'Billing, dues, expenses & day-end cash',
+      'Video consultations',
+      'DLT-registered SMS & email reminders',
+      'Android app for clinic staff and patients',
+      'Multi-doctor, multi-branch & role-based access',
+      'Stock, recalls & follow-up reminders',
+      'Analytics with Excel export & end-of-day summary',
     ],
-    techStack: ['React Native', 'Expo', 'Node.js', 'PostgreSQL', 'AWS'],
-    status: 'beta',
+    techStack: ['Next.js', 'React Native', 'Expo', 'NestJS', 'PostgreSQL', 'Google Cloud'],
+    status: 'live',
     category: 'Healthcare',
+    externalUrl: 'https://doctorlync.com',
+    externalLabel: 'Visit doctorlync.com',
+    playStoreUrl: 'https://play.google.com/store/apps/details?id=com.atrivex.doctorlync',
+    launchDate: 'October 2026',
+    screenshots: [
+      { src: '/images/products/doctorlync/01-dashboard.webp', alt: 'DoctorLync dashboard showing today\'s appointments' },
+      { src: '/images/products/doctorlync/02-consult.webp', alt: 'DoctorLync consultation screen' },
+      { src: '/images/products/doctorlync/03-prescription.webp', alt: 'Writing a prescription in DoctorLync' },
+      { src: '/images/products/doctorlync/06-patient-app.webp', alt: 'DoctorLync patient app with upcoming appointments' },
+    ],
   },
   {
     slug: 'atriscan',
@@ -84,8 +100,7 @@ export const products: Product[] = [
     techStack: ['Flutter', 'Dart', 'Node.js', 'PostgreSQL', 'Firebase'],
     status: 'live',
     category: 'Workforce',
-    externalUrl: 'https://play.google.com/store/apps/details?id=com.atrivex.atriwork',
-    externalLabel: 'View on Google Play',
+    playStoreUrl: 'https://play.google.com/store/apps/details?id=com.atrivex.atriwork',
   },
   {
     slug: 'atrivault',
@@ -152,8 +167,7 @@ export const products: Product[] = [
     techStack: ['Next.js', 'Flutter', 'Node.js', 'PostgreSQL', 'AWS'],
     status: 'live',
     category: 'Real Estate',
-    externalUrl: 'https://play.google.com/store/apps/details?id=com.atrivex.atriestates',
-    externalLabel: 'View on Google Play',
+    playStoreUrl: 'https://play.google.com/store/apps/details?id=com.atrivex.atriestates',
   },
   {
     slug: 'bizos',
@@ -177,6 +191,8 @@ export const products: Product[] = [
     category: 'Workplace',
   },
 ]
+
+export const featuredProduct = products.find((product) => product.slug === 'doctorlync')!
 
 export function getProductBySlug(slug: string) {
   return products.find((product) => product.slug === slug)

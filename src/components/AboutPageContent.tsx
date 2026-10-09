@@ -5,18 +5,24 @@ import { FiMapPin, FiCalendar, FiUsers, FiGlobe } from 'react-icons/fi'
 import { useLanguage } from '@/contexts/LanguageContext'
 
 const PUBLISHED_APP_LINKS = [
-  { label: 'AtriEstates', href: 'https://play.google.com/store/apps/details?id=com.atrivex.atriestates' },
-  { label: 'AtriWork', href: 'https://play.google.com/store/apps/details?id=com.atrivex.atriwork' },
+  { label: 'AtriEstates on Google Play', href: 'https://play.google.com/store/apps/details?id=com.atrivex.atriestates' },
+  { label: 'AtriWork on Google Play', href: 'https://play.google.com/store/apps/details?id=com.atrivex.atriwork' },
+]
+
+const DOCTORLYNC_LINKS = [
+  { label: 'doctorlync.com', href: 'https://doctorlync.com' },
+  { label: 'DoctorLync on Google Play', href: 'https://play.google.com/store/apps/details?id=com.atrivex.doctorlync' },
 ]
 
 export default function AboutPageContent() {
   const { t } = useLanguage()
 
-  const milestones: Array<{ year: string; event: string; links?: typeof PUBLISHED_APP_LINKS }> = [
+  const milestones: Array<{ year: string; event: string; links?: { label: string; href: string }[] }> = [
     { year: '2024', event: t.about.milestone1 },
     { year: '2025', event: t.about.milestone2 },
     { year: '2026', event: t.about.milestone3 },
     { year: '2026', event: t.about.milestone4, links: PUBLISHED_APP_LINKS },
+    { year: '2026', event: t.about.milestone5, links: DOCTORLYNC_LINKS },
   ]
 
   return (
@@ -91,7 +97,7 @@ export default function AboutPageContent() {
                           rel="noopener noreferrer"
                           className="inline-flex text-sm font-medium text-primary-600 dark:text-primary-400 hover:underline"
                         >
-                          {link.label} on Google Play &rarr;
+                          {link.label} &rarr;
                         </Link>
                       ))}
                     </div>

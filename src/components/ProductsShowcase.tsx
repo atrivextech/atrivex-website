@@ -20,7 +20,9 @@ export default function ProductsShowcase() {
     beta: t.products.statusBeta,
     'coming-soon': t.products.statusComingSoon,
   }
-  const featured = products.slice(0, 3)
+  const statusRank = { live: 0, beta: 1, 'coming-soon': 2 }
+  // Lead with what customers can use today; Array.prototype.sort is stable, so catalogue order is kept within a status.
+  const featured = [...products].sort((a, b) => statusRank[a.status] - statusRank[b.status]).slice(0, 3)
 
   return (
     <section className="py-20 px-4 sm:px-6 lg:px-8">
@@ -47,7 +49,7 @@ export default function ProductsShowcase() {
               transition={{ delay: index * 0.1 }}
             >
               <Link href={`/products/${product.slug}`} className="block group">
-                <div className="bg-white dark:bg-gray-900 rounded-2xl shadow-lg overflow-hidden hover:shadow-xl transition-shadow h-full">
+                <div className="bg-white dark:bg-gray-900 rounded-2xl shadow-sm ring-1 ring-gray-200/70 dark:ring-gray-800 overflow-hidden hover:shadow-xl hover:-translate-y-1 transition duration-300 h-full">
                   <div className="h-2 bg-gradient-to-r from-primary-600 to-accent-500" />
                   <div className="p-8">
                     <div className="flex items-center justify-between mb-4">

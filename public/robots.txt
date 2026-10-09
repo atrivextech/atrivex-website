@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://atrivex.com/sitemap.xml
+Sitemap: https://www.atrivextech.com/sitemap.xml

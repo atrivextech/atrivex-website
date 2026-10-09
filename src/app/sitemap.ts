@@ -3,7 +3,7 @@ import { products } from '@/lib/products'
 import { services } from '@/lib/services'
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://atrivex.com'
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.atrivextech.com'
 
   const productPages = products.map((p) => ({
     url: `${baseUrl}/products/${p.slug}`,
