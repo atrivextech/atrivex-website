@@ -7,7 +7,9 @@ class Repo {
   Repo(this.mandiId);
   final String mandiId;
 
-  static FirebaseFirestore get db => FirebaseFirestore.instance;
+  /// Tests and the store-screenshot renderer swap in a fake Firestore here.
+  static FirebaseFirestore? debugDb;
+  static FirebaseFirestore get db => debugDb ?? FirebaseFirestore.instance;
   DocumentReference<Map<String, dynamic>> get mandiRef => db.doc('mandis/$mandiId');
   CollectionReference<Map<String, dynamic>> col(String name) => mandiRef.collection(name);
 

@@ -1,0 +1,52 @@
+# CropYard iOS lanes. Run from app/ios. The API key comes from env (same secrets as Coffer):
+#   ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_P8
+default_platform(:ios)
+
+BUNDLE_ID = "com.atrivex.cropyard"
+PROFILE_NAME = "CropYard App Store CI"
+
+platform :ios do
+  def asc_key
+    app_store_connect_api_key(
+      key_id: ENV.fetch("ASC_KEY_ID"),
+      issuer_id: ENV.fetch("ASC_ISSUER_ID"),
+      key_content: ENV.fetch("ASC_KEY_P8"),
+      in_house: false
+    )
+  end
+
+  desc "Creates the App ID (with Push Notifications) and the App Store profile if they don't exist, then installs the profile."
+  desc "The Apple Distribution certificate (.p12) must already be in the keychain."
+  lane :signing do
+    key = asc_key
+    bundle = Spaceship::ConnectAPI::BundleId.find(BUNDLE_ID)
+    unless bundle
+      UI.message("Creating App ID #{BUNDLE_ID}")
+      bundle = Spaceship::ConnectAPI::BundleId.create(name: "CropYard", identifier: BUNDLE_ID, platform: "IOS")
+    end
+    push = Spaceship::ConnectAPI::BundleIdCapability::Type::PUSH_NOTIFICATIONS
+    unless bundle.get_capabilities.any? { |c| c.capability_type == push }
+      UI.message("Enabling Push Notifications on #{BUNDLE_ID}")
+      bundle.create_capability(push)
+    end
+    get_provisioning_profile(
+      api_key: key,
+      app_identifier: BUNDLE_ID,
+      provisioning_name: PROFILE_NAME,
+      ignore_profiles_with_different_name: true,
+      filename: "cropyard-app-store.mobileprovision",
+      output_path: ENV["RUNNER_TEMP"] || "."
+    )
+  end
+
+  desc "Uploads the App Privacy answers (fastlane/app_privacy_details.json)."
+  desc "Apple only allows this with an Apple ID login (not the API key): run it on your Mac."
+  lane :privacy do
+    upload_app_privacy_details_to_app_store(
+      username: ENV.fetch("APPLE_ID"),
+      team_id: "8DS93ZBUSR",
+      app_identifier: BUNDLE_ID,
+      json_path: "fastlane/app_privacy_details.json"
+    )
+  end
+end

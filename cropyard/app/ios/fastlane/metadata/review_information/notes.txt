@@ -1,0 +1,9 @@
+CropYard is a bookkeeping app for agricultural traders ("mandis") in India and their farmers.
+
+Sign in: tap "Send OTP" with the demo mobile number 9999900001 and enter the OTP 123456 (a fixed test number). The demo account owns "Demo Traders" with sample farmers, deliveries, bills and a court case.
+
+- The app records trade advances and crop settlements between a mandi and its farmers. It does not offer, arrange or originate loans, and does not move money.
+- Paid plans are business subscriptions sold by Atrivex directly to mandi businesses (B2B, GST invoices) outside the app. The iOS app has no purchase screens, prices or purchase links; it shows the plan linked to the business account.
+- Account deletion: Settings > Delete my account.
+- Location is optional: "Use my location" on Market rates finds nearby mandis; the location is not stored.
+- Languages: Kannada, Hindi, English, Tamil, Telugu (chosen on first launch).

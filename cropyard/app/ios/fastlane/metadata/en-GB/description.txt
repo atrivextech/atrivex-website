@@ -1,0 +1,21 @@
+CropYard is the digital khata for agricultural traders (mandis) and the farmers they work with.
+
+FOR MANDI OWNERS AND STAFF
+• Farmer accounts: advances, repayments and balances that always add up
+• Produce received by grade (e.g. arecanut Rashi, Chali, Bette): bags, weight, moisture, rate
+• Settlement bills (patti) with deductions, shared on WhatsApp as an image or PDF, or printed
+• Interest the way mandis quote it: ₹ per ₹100 per month, interest-free days, penalty rate
+• Security cheques, promissory notes and court cases, with hearing reminders
+• Cash book and day close, expenses, Excel export and import
+• Staff with permissions, so ID cards and court cases stay private
+• Godown stock, buyers and sales (Premium)
+
+FOR FARMERS (FREE)
+• See your balance and statement from your mandi
+• Confirm or question entries
+• Rates sent by your mandi and market rates near you
+
+MARKET RATES
+• Daily mandi prices near you (approximate location, never stored), or search any market
+
+Works in ಕನ್ನಡ, हिन्दी, English, தமிழ் and తెలుగు. Built in Bengaluru by Atrivex Technology.

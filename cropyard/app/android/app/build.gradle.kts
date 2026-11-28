@@ -11,7 +11,7 @@ plugins {
 //   storePassword=…
 //   keyAlias=upload
 //   keyPassword=…
-// See cropyard/store/PLAY_STORE.md. Without it, release builds fall back to the debug key (not uploadable).
+// See cropyard/store/RELEASE_CHECKLIST.md. Without it, release builds fall back to the debug key (not uploadable).
 val keystoreProperties = Properties().apply {
     val f = rootProject.file("key.properties")
     if (f.exists()) f.inputStream().use { load(it) }

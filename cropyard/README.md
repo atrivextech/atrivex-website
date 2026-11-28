@@ -35,7 +35,8 @@ cropyard/
 ├── rules-tests/         security-rules tests against the Firestore emulator
 ├── data/                crop templates, market master
 ├── branding/            logo sources and exports
-├── store/               App Store and Google Play texts, privacy answers, release checklist
+├── store/               STORE_FORMS.md (every questionnaire answer), RELEASE_CHECKLIST.md
+├── .github/workflows/   CI, iOS → TestFlight, iOS listing (fastlane), Android → Play internal testing
 ├── admin/               Atrivex admin panel (planned)
 └── docs/                naming/brand sheet, pricing, features by plan, architecture
 ```
@@ -69,13 +70,14 @@ cropyard/
 | Flutter tests (incl. bill rendered in all 5 languages, every module opening) | `cd app && flutter test` | 20 passing |
 | Website (privacy + delete-account pages) | `npx tsc --noEmit` at repo root | passing |
 
-Not run here: Android/iOS release builds. The Android SDK download host is blocked in this environment, and iOS needs Xcode on a Mac.
+Release builds run in GitHub Actions (`macos-26` for iOS, `ubuntu-latest` for Android).
 
 ## Going live
 
-Follow **`store/RELEASE_CHECKLIST.md`**: create the Firebase project, run `flutterfire configure`, deploy, seed,
-build the Android App Bundle, build the iOS IPA on a Mac, and submit with the texts in `store/APP_STORE.md` and
-`store/PLAY_STORE.md`.
+Same pipeline as Coffer. Follow **`store/RELEASE_CHECKLIST.md`**: Firebase project, GitHub secrets (the App Store Connect
+key and distribution certificate are shared with Coffer), then run the **iOS release (TestFlight)**, **iOS store listing** and
+**Android release (Play internal testing)** workflows. All questionnaire answers are in `store/STORE_FORMS.md`.
+Store screenshots: `cd app && flutter test tool/store_assets/render_test.dart`.
 
 > This folder lives inside the website repo for now. To give the app its own repository with history:
 > `git subtree split --prefix=cropyard -b cropyard-only`.

@@ -1,128 +1,104 @@
-# Release checklist: from this repo to the stores
+# Release checklist: TestFlight and Play internal testing
 
-These steps need **your** accounts (Google Cloud/Firebase, Apple Developer, Google Play) and, for iOS, **a Mac with Xcode**.
-Everything in the repository is ready; nothing below requires code changes.
+Same pipeline as Coffer: GitHub Actions builds and uploads, using the team's existing App Store Connect API key and
+Apple Distribution certificate. You do the few steps that need your logins; everything else is in the repo.
+All questionnaire answers are in **`STORE_FORMS.md`**.
 
-## 1. Firebase project (≈ 30 min, once)
+## 0. Put CropYard in its own private repository (recommended)
 
-1. Create a Firebase project, e.g. `cropyard-prod`. Switch it to **Blaze** and set a **budget alert** (e.g. ₹2,000/month).
-2. **Firestore**: create the database in **asia-south1 (Mumbai)**, production mode.
-3. **Storage**: create the default bucket (asia-south1).
-4. **Authentication → Phone**: enable it. Add the review test number `+91 99999 00001` / `123456`.
-5. **App Check**: register the Android app (Play Integrity) and the iOS app (App Attest).
-6. **Cloud Messaging (iOS)**: upload an **APNs auth key** (.p8) from your Apple Developer account.
+Coffer, DocLync and AtriWork each have their own private repo. CropYard currently sits in the **public** website repo
+on a branch. Create an empty **private** repo `atrivextech/cropyard` (no README) and tell Claude, which will push this folder
+there with history (`git subtree split --prefix=cropyard`). The workflows in `.github/workflows` expect `cropyard/` to be
+the repository root.
 
-## 2. Connect the app
+## 1. Firebase project (once, ≈ 20 min, your Google login)
+
+1. Firebase Console → Add project **cropyard-atrivex** → switch to **Blaze**, set a budget alert (e.g. ₹2,000/month).
+2. Firestore: create in **asia-south1 (Mumbai)**. Storage: create default bucket (asia-south1).
+3. Authentication → Phone: enable. Add test number **+91 99999 00001 / 123456**.
+4. Add apps: Android `com.atrivex.cropyard`, iOS `com.atrivex.cropyard`. Note the iOS **Encoded App ID** (`app-1-…-ios-…`).
+5. Cloud Messaging → Apple app configuration: upload the team's **APNs auth key** (.p8). The one already used for Coffer works.
+6. On your computer:
 
 ```bash
 dart pub global activate flutterfire_cli
 ```
 
 ```bash
-cd cropyard/app
-flutterfire configure --project cropyard-prod --platforms android,ios
+cd cropyard/app && flutterfire configure --project cropyard-atrivex --platforms android,ios
 ```
 
-This writes `lib/firebase_options.dart`, `android/app/google-services.json` and `ios/Runner/GoogleService-Info.plist`,
-and adds the Google services Gradle plugin.
+The new `lib/firebase_options.dart` is the value of the `FIREBASE_OPTIONS_DART` secret.
+Don't commit real keys to the public repo.
 
-**iOS phone sign-in** needs the app's URL scheme. In Xcode → Runner → Info → URL Types, add the
-**Encoded App ID** shown in Firebase Console → Project settings → your iOS app (`app-1-…-ios-…`).
-
-## 3. Backend
+7. Deploy the backend:
 
 ```bash
-npm i -g firebase-tools
+cd cropyard && cp .firebaserc.example .firebaserc
 ```
-
-```bash
-firebase login
-```
-
-```bash
-cd cropyard
-cp .firebaserc.example .firebaserc
-```
-
-Edit `.firebaserc` and set your project id, then:
 
 ```bash
 firebase functions:secrets:set CODE_PEPPER
 ```
 
 ```bash
-firebase functions:secrets:set DATA_GOV_API_KEY
+firebase deploy --only firestore:rules,firestore:indexes,storage,functions
 ```
 
 ```bash
-cd cropyard/functions && npm ci && npm test
+cd cropyard/functions && GCLOUD_PROJECT=cropyard-atrivex node scripts/seed.mjs
+```
+
+## 2. GitHub secrets (repo → Settings → Secrets and variables → Actions)
+
+| Secret | Value | Source |
+|---|---|---|
+| `APP_STORE_CONNECT_KEY_ID` | API key ID | **same as Coffer** |
+| `APP_STORE_CONNECT_ISSUER_ID` | Issuer ID | **same as Coffer** |
+| `APP_STORE_CONNECT_KEY_P8` | AuthKey_XXXX.p8 text | **same as Coffer** |
+| `IOS_DIST_P12_BASE64` | Apple Distribution .p12 (base64) | **same as Coffer** |
+| `IOS_DIST_P12_PASSWORD` | .p12 password | **same as Coffer** |
+| `FIREBASE_OPTIONS_DART` | contents of `app/lib/firebase_options.dart` | step 1.6 |
+| `FIREBASE_IOS_ENCODED_APP_ID` | `app-1-…-ios-…` | step 1.4 |
+| `ANDROID_UPLOAD_KEYSTORE_BASE64` | base64 of a new upload keystore | step 4 |
+| `ANDROID_KEYSTORE_PASSWORD` / `ANDROID_KEY_ALIAS` / `ANDROID_KEY_PASSWORD` | keystore details | step 4 |
+| `PLAY_SERVICE_ACCOUNT_JSON` | Play API service account key (optional) | step 5.3 |
+
+## 3. TestFlight
+
+1. App Store Connect → **New App** (details in `STORE_FORMS.md`). If the bundle id isn't offered yet, run step 3.2 once first.
+2. GitHub → Actions → **iOS release (TestFlight)** → Run workflow. About 20 min on `macos-26`.
+3. GitHub → Actions → **iOS store listing** → Run workflow. This uploads texts, review notes, demo login and screenshots.
+4. App Store Connect: App Privacy (or `APPLE_ID=you@… fastlane privacy` on a Mac), age rating 4+, price Free, review contact.
+5. TestFlight → Internal Testing → add a group with your team → the processed build appears for them.
+
+## 4. Android upload key (once)
+
+```bash
+keytool -genkey -v -keystore cropyard-upload.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload
 ```
 
 ```bash
-cd cropyard && firebase deploy --only firestore:rules,firestore:indexes,storage,functions
+base64 -w0 cropyard-upload.jks
 ```
 
-```bash
-gcloud auth application-default login
-```
+Store the .jks and passwords safely (losing them means you can't update the app). The base64 output is
+`ANDROID_UPLOAD_KEYSTORE_BASE64`.
 
-```bash
-cd cropyard/functions && GCLOUD_PROJECT=cropyard-prod node scripts/seed.mjs
-```
+## 5. Play internal testing
 
-Make yourself an Atrivex admin (needed to generate activation codes). Your UID is in Firebase Console → Authentication:
+1. Play Console → **Create app** and fill in **App content** (answers in `STORE_FORMS.md`).
+2. GitHub → Actions → **Android release (Play internal testing)** → Run → download the `cropyard-aab-N` artifact →
+   Internal testing → Create release → upload → accept Play App Signing → Roll out → share the opt-in link with testers.
+3. Optional: Setup → API access → create a service account with *Release manager* for this app → add its JSON key as
+   `PLAY_SERVICE_ACCOUNT_JSON`. Every later run then uploads to Internal testing by itself.
 
-```bash
-cd cropyard/functions && GCLOUD_PROJECT=cropyard-prod node -e "require('firebase-admin').initializeApp();require('firebase-admin/auth').getAuth().setCustomUserClaims(process.argv[1],{admin:true}).then(()=>console.log('ok'))" <YOUR_UID>
-```
+## Before public release
 
-## 4. Android release
-
-Create the upload key once and keep it safe (losing it means you can't update the app):
-
-```bash
-keytool -genkey -v -keystore ~/cropyard-upload.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload
-```
-
-Create `cropyard/app/android/key.properties` (git-ignored):
-
-```
-storeFile=/Users/you/cropyard-upload.jks
-storePassword=…
-keyAlias=upload
-keyPassword=…
-```
-
-```bash
-cd cropyard/app && flutter build appbundle --release
-```
-
-Upload `build/app/outputs/bundle/release/app-release.aab` to Play Console → Internal testing. Fill in the listing from `PLAY_STORE.md`.
-
-## 5. iOS release (on a Mac)
-
-1. Apple Developer → Identifiers: create `com.atrivex.cropyard` with **Push Notifications** enabled.
-2. App Store Connect → New App: name **CropYard**, bundle id `com.atrivex.cropyard`, SKU `CROPYARD-IOS-001`.
-3. Open `cropyard/app/ios/Runner.xcworkspace` in Xcode. Under Signing & Capabilities, choose your team and add **Push Notifications** and **Background Modes → Remote notifications**.
-   Set Deployment → iPhone only.
-4. Build and upload:
-
-```bash
-cd cropyard/app && flutter build ipa --release
-```
-
-Then open `build/ios/ipa/*.ipa` with **Transporter** (or Xcode Organizer) and upload.
-
-5. TestFlight → install on a real iPhone. Check: OTP sign-in, push reminders, camera, location, bill sharing.
-6. Fill in App Store Connect from `APP_STORE.md` (privacy answers, review notes with the demo number, screenshots) → **Submit for review**.
-
-## 6. Before going live
-
-- [ ] Native speakers have checked all Kannada, Hindi, Tamil and Telugu text (`app/lib/l10n/*.arb`, `store/*.md`, bill)
-- [ ] Arecanut grade names confirmed with pilot mandis (`data/crops/arecanut.json`)
-- [ ] Lawyer has reviewed the advance/interest wording and recovery features (Karnataka Money-Lenders Act, Micro Loan Act 2025)
-- [ ] CA has confirmed the SAC code (`functions/src/config/brand.ts → SELLER.sac`)
-- [ ] data.gov.in API access approved and the resource id confirmed (`functions/src/prices/sources/dataGovIn.ts`)
-- [ ] Market master list with coordinates uploaded (`data/markets/markets.json` → `seed.mjs`)
-- [ ] `ENFORCE_APP_CHECK` left at its default (true) in production
-- [ ] Privacy and delete-account pages are live on atrivextech.com (`/cropyard/privacy`, `/cropyard/delete-account`)
+- [ ] Native speakers check Kannada, Hindi, Tamil, Telugu (`app/lib/l10n/*.arb`, fastlane metadata)
+- [ ] Pilot mandis confirm arecanut grade names (`data/crops/arecanut.json`)
+- [ ] Lawyer reviews advance/interest wording (Karnataka Money-Lenders Act, Micro Loan Act 2025)
+- [ ] CA confirms the SAC code (`functions/src/config/brand.ts → SELLER.sac`)
+- [ ] data.gov.in API access approved (`DATA_GOV_API_KEY` secret, resource id)
+- [ ] Market master with coordinates seeded (`data/markets/markets.json`)
+- [ ] Website pages live: `/cropyard/privacy`, `/cropyard/delete-account`

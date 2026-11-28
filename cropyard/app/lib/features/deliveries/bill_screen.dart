@@ -17,6 +17,9 @@ import '../../shared/widgets/common.dart';
 
 /// Settlement bill (patti). Rendered by Flutter — so Kannada, Hindi, Tamil and Telugu text is shaped
 /// correctly — then shared as an image (shows inline on WhatsApp) or wrapped in a PDF for print.
+/// First 6 characters of a document id, upper-cased — the bill number shown to people.
+String shortId(String id) => (id.length > 6 ? id.substring(0, 6) : id).toUpperCase();
+
 class BillScreen extends StatefulWidget {
   const BillScreen({super.key, required this.deliveryId});
   final String deliveryId;
@@ -64,7 +67,7 @@ class _BillScreenState extends State<BillScreen> {
                   onPressed: () async {
                     final png = await _png();
                     await SharePlus.instance.share(ShareParams(
-                      files: [XFile.fromData(png, mimeType: 'image/png', name: 'bill-${d.id.substring(0, 6)}.png')],
+                      files: [XFile.fromData(png, mimeType: 'image/png', name: 'bill-${shortId(d.id)}.png')],
                       text: '${session.mandi?.name ?? ''} – ${l.bill} ${d.farmerName}',
                     ));
                   },
@@ -72,7 +75,7 @@ class _BillScreenState extends State<BillScreen> {
                 OutlinedButton.icon(
                   icon: const Icon(Icons.picture_as_pdf_outlined),
                   label: Text(l.sharePdf),
-                  onPressed: () async => Printing.sharePdf(bytes: await _pdf(), filename: 'bill-${d.id.substring(0, 6)}.pdf'),
+                  onPressed: () async => Printing.sharePdf(bytes: await _pdf(), filename: 'bill-${shortId(d.id)}.pdf'),
                 ),
                 OutlinedButton.icon(
                   icon: const Icon(Icons.print_outlined),
@@ -101,8 +104,10 @@ class BillView extends StatelessWidget {
     final l = AppLocalizations.of(context);
     final locale = Localizations.localeOf(context).languageCode;
     const ink = Color(0xFF1F2A20);
-    final small = const TextStyle(fontSize: 12, color: ink);
-    final bold = const TextStyle(fontSize: 13, color: ink, fontWeight: FontWeight.w700);
+    // Based on the theme's text style so the app font (and Indic fallbacks) always apply.
+    final base = Theme.of(context).textTheme.bodyMedium!.copyWith(color: ink);
+    final small = base.copyWith(fontSize: 12);
+    final bold = base.copyWith(fontSize: 13, fontWeight: FontWeight.w700);
     return FutureBuilder<CropTemplate>(
       future: Crops.load(delivery.cropId),
       builder: (context, cropSnap) {
@@ -119,7 +124,7 @@ class BillView extends StatelessWidget {
                 const SizedBox(width: 10),
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Text(mandi?.name ?? '', style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: ink)),
+                    Text(mandi?.name ?? '', style: base.copyWith(fontSize: 18, fontWeight: FontWeight.w800)),
                     Text([mandi?.village, mandi?.district].whereType<String>().where((e) => e.isNotEmpty).join(', ')),
                     if (mandi?.gstin != null) Text('GSTIN ${mandi!.gstin}'),
                   ]),
@@ -127,7 +132,7 @@ class BillView extends StatelessWidget {
               ]),
               const Divider(color: ink),
               Row(children: [
-                Expanded(child: Text('${l.bill} #${delivery.id.substring(0, 6).toUpperCase()}', style: bold)),
+                Expanded(child: Text('${l.bill} #${shortId(delivery.id)}', style: bold)),
                 Text(formatDay(delivery.data['settledDayKey'] as String? ?? delivery.dayKey, locale)),
               ]),
               Text('${delivery.farmerName}  ${delivery.data['farmerVillage'] ?? ''}', style: bold),
@@ -152,10 +157,10 @@ class BillView extends StatelessWidget {
               _r(l.grossAmount, formatPaise(delivery.grossAmountPaise)),
               for (final d in delivery.deductions) _r('− ${d['label'] ?? d['code']}', formatPaise((d['amountPaise'] as num?)?.toInt() ?? 0)),
               const Divider(color: ink),
-              _r(l.netPayable, formatPaise(delivery.netAmountPaise), style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: ink)),
+              _r(l.netPayable, formatPaise(delivery.netAmountPaise), style: base.copyWith(fontSize: 16, fontWeight: FontWeight.w800)),
               _r(l.balanceAfter, '${formatPaise(delivery.balanceAfterPaise.abs())} ${delivery.balanceAfterPaise >= 0 ? '(${l.farmerOwes})' : '(${l.mandiOwes})'}'),
               const SizedBox(height: 10),
-              Text('${l.appName} · ${l.tagline}', textAlign: TextAlign.center, style: const TextStyle(fontSize: 10, color: Colors.grey)),
+              Text('${l.appName} · ${l.tagline}', textAlign: TextAlign.center, style: base.copyWith(fontSize: 10, color: Colors.grey)),
             ]),
           ),
         );

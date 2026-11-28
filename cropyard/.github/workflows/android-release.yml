@@ -1,0 +1,73 @@
+# Builds the signed release App Bundle and, when PLAY_SERVICE_ACCOUNT_JSON is set, uploads it to the
+# Play Console Internal testing track. The AAB is always attached to the run as an artifact
+# (Google requires the very first upload of a new app to be done by hand: download it from here).
+#
+# Repo secrets:
+#   FIREBASE_OPTIONS_DART            Contents of app/lib/firebase_options.dart
+#   ANDROID_UPLOAD_KEYSTORE_BASE64   Base64 of the upload keystore (.jks)
+#   ANDROID_KEYSTORE_PASSWORD        Keystore password
+#   ANDROID_KEY_ALIAS                Key alias (e.g. upload)
+#   ANDROID_KEY_PASSWORD             Key password
+#   PLAY_SERVICE_ACCOUNT_JSON        (optional) Play Console service account key with release rights
+name: Android release (Play internal testing)
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  bundle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.1'
+          channel: stable
+          cache: true
+      - name: Firebase client config
+        env:
+          FIREBASE_OPTIONS_DART: ${{ secrets.FIREBASE_OPTIONS_DART }}
+        run: |
+          test -n "$FIREBASE_OPTIONS_DART" || { echo "::error::FIREBASE_OPTIONS_DART secret is missing"; exit 1; }
+          printf '%s' "$FIREBASE_OPTIONS_DART" > lib/firebase_options.dart
+      - name: Upload keystore
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_UPLOAD_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          test -n "$KEYSTORE_BASE64" || { echo "::error::ANDROID_UPLOAD_KEYSTORE_BASE64 secret is missing"; exit 1; }
+          printf '%s' "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/upload.jks"
+          printf 'storeFile=%s\nstorePassword=%s\nkeyAlias=%s\nkeyPassword=%s\n' "$RUNNER_TEMP/upload.jks" "$STORE_PASSWORD" "$KEY_ALIAS" "$KEY_PASSWORD" > android/key.properties
+      - run: flutter pub get
+      - run: flutter build appbundle --release --build-number=${{ github.run_number }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cropyard-aab-${{ github.run_number }}
+          path: app/build/app/outputs/bundle/release/app-release.aab
+      - name: Upload to Play internal testing
+        env:
+          PLAY_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+        run: |
+          if [ -z "$PLAY_JSON" ]; then echo "::notice::PLAY_SERVICE_ACCOUNT_JSON not set — download the AAB artifact and upload it in Play Console"; exit 0; fi
+          printf '%s' "$PLAY_JSON" > "$RUNNER_TEMP/play.json"
+          export PLAY_JSON_KEY_PATH="$RUNNER_TEMP/play.json"
+          gem install fastlane --no-document
+          cd android && fastlane internal
+      - name: Remove secrets
+        if: always()
+        run: rm -f "$RUNNER_TEMP/upload.jks" "$RUNNER_TEMP/play.json" android/key.properties

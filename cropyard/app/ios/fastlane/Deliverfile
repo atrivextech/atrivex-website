@@ -1,0 +1,11 @@
+# fastlane deliver settings (used by .github/workflows/ios-store-listing.yml, run from app/ios).
+# Uploads listing text, review notes and screenshots. Never submits for review.
+app_identifier("com.atrivex.cropyard")
+platform("ios")
+metadata_path("./fastlane/metadata")
+screenshots_path("./fastlane/screenshots")
+skip_binary_upload(true)
+overwrite_screenshots(true)
+submit_for_review(false)
+run_precheck_before_submit(false)
+force(true)

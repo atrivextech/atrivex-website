@@ -1,0 +1,24 @@
+# CropYard Android lanes. Run from app/android. The Play service account key path is in
+# PLAY_JSON_KEY_PATH (written by .github/workflows/android-release.yml).
+default_platform(:android)
+
+platform :android do
+  desc "Uploads the release App Bundle to the Internal testing track."
+  desc "Google requires the very first upload of a new app to be made by hand in Play Console."
+  lane :internal do
+    upload_to_play_store(
+      track: "internal",
+      release_status: "completed",
+      aab: "../build/app/outputs/bundle/release/app-release.aab",
+      skip_upload_metadata: true,
+      skip_upload_images: true,
+      skip_upload_screenshots: true,
+      skip_upload_changelogs: false
+    )
+  end
+
+  desc "Uploads the store listing (texts, icon, feature graphic, screenshots) from fastlane/metadata."
+  lane :listing do
+    upload_to_play_store(skip_upload_aab: true, skip_upload_apk: true, skip_upload_changelogs: true)
+  end
+end

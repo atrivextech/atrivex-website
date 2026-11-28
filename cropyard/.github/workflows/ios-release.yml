@@ -1,0 +1,137 @@
+# Builds CropYard on a GitHub macOS runner and uploads it to App Store Connect (TestFlight).
+# Same approach as Coffer: manual signing with the team's Apple Distribution certificate.
+# The App ID and the "CropYard App Store CI" profile are created/fetched by `fastlane signing`
+# using the API key, so no provisioning profile secret is needed.
+#
+# Repo secrets (Settings → Secrets and variables → Actions):
+#   APP_STORE_CONNECT_KEY_ID      Key ID (App Store Connect → Users and Access → Integrations)  — same as Coffer
+#   APP_STORE_CONNECT_ISSUER_ID   Issuer ID                                                    — same as Coffer
+#   APP_STORE_CONNECT_KEY_P8      Full text of AuthKey_XXXX.p8                                 — same as Coffer
+#   IOS_DIST_P12_BASE64           Base64 of the Apple Distribution certificate + key (.p12)    — same as Coffer
+#   IOS_DIST_P12_PASSWORD         Password of that .p12                                        — same as Coffer
+#   FIREBASE_OPTIONS_DART         Contents of app/lib/firebase_options.dart for the CropYard Firebase project
+#   FIREBASE_IOS_ENCODED_APP_ID   "app-1-…-ios-…" from Firebase → Project settings → iOS app (phone sign-in URL scheme)
+#
+# Before the first run: create the app in App Store Connect (My Apps → + → New App,
+# bundle id com.atrivex.cropyard, SKU CROPYARD-IOS-001). If the bundle id isn't in the list yet,
+# run this workflow once — `fastlane signing` registers it — then create the app and run again.
+#
+# Run: Actions → "iOS release (TestFlight)" → Run workflow, or push a tag v1.2.3.
+name: iOS release (TestFlight)
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-release
+  cancel-in-progress: false
+
+jobs:
+  testflight:
+    # Firebase iOS SDK needs Xcode 26; the App Store requires the Xcode 26 SDK for new uploads.
+    runs-on: macos-26
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: app
+    env:
+      ASC_KEY_ID: ${{ secrets.APP_STORE_CONNECT_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.APP_STORE_CONNECT_ISSUER_ID }}
+      ASC_KEY_P8: ${{ secrets.APP_STORE_CONNECT_KEY_P8 }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.1'
+          channel: stable
+          cache: true
+
+      - name: Firebase client config
+        env:
+          FIREBASE_OPTIONS_DART: ${{ secrets.FIREBASE_OPTIONS_DART }}
+          ENCODED_APP_ID: ${{ secrets.FIREBASE_IOS_ENCODED_APP_ID }}
+        run: |
+          test -n "$FIREBASE_OPTIONS_DART" || { echo "::error::FIREBASE_OPTIONS_DART secret is missing"; exit 1; }
+          printf '%s' "$FIREBASE_OPTIONS_DART" > lib/firebase_options.dart
+          if [ -n "$ENCODED_APP_ID" ]; then
+            /usr/libexec/PlistBuddy -c "Add :CFBundleURLTypes array" ios/Runner/Info.plist 2>/dev/null || true
+            /usr/libexec/PlistBuddy -c "Add :CFBundleURLTypes:0 dict" ios/Runner/Info.plist
+            /usr/libexec/PlistBuddy -c "Add :CFBundleURLTypes:0:CFBundleURLSchemes array" ios/Runner/Info.plist
+            /usr/libexec/PlistBuddy -c "Add :CFBundleURLTypes:0:CFBundleURLSchemes:0 string $ENCODED_APP_ID" ios/Runner/Info.plist
+          else
+            echo "::warning::FIREBASE_IOS_ENCODED_APP_ID is not set; phone sign-in will need APNs silent push only"
+          fi
+
+      - name: Check API key secrets
+        run: |
+          test -n "$ASC_KEY_ID" && test -n "$ASC_ISSUER_ID" && test -n "$ASC_KEY_P8" \
+            || { echo "::error::App Store Connect API key secrets are missing"; exit 1; }
+          mkdir -p "$HOME/.appstoreconnect/private_keys"
+          printf '%s' "$ASC_KEY_P8" > "$HOME/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8"
+          echo "ASC_KEY_PATH=$HOME/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8" >> "$GITHUB_ENV"
+
+      - name: Distribution certificate
+        env:
+          P12_BASE64: ${{ secrets.IOS_DIST_P12_BASE64 }}
+          P12_PASSWORD: ${{ secrets.IOS_DIST_P12_PASSWORD }}
+        run: |
+          test -n "$P12_BASE64" && test -n "$P12_PASSWORD" \
+            || { echo "::error::IOS_DIST_P12_BASE64 / IOS_DIST_P12_PASSWORD secrets are missing"; exit 1; }
+          KEYCHAIN="$RUNNER_TEMP/signing.keychain-db"
+          KEYCHAIN_PW="$(uuidgen)"
+          printf '%s' "$P12_BASE64" | base64 --decode > "$RUNNER_TEMP/dist.p12"
+          security create-keychain -p "$KEYCHAIN_PW" "$KEYCHAIN"
+          security set-keychain-settings -lut 21600 "$KEYCHAIN"
+          security unlock-keychain -p "$KEYCHAIN_PW" "$KEYCHAIN"
+          security import "$RUNNER_TEMP/dist.p12" -P "$P12_PASSWORD" -A -t cert -f pkcs12 -k "$KEYCHAIN"
+          security set-key-partition-list -S apple-tool:,apple: -k "$KEYCHAIN_PW" "$KEYCHAIN" > /dev/null
+          security list-keychains -d user -s "$KEYCHAIN" $(security list-keychains -d user | tr -d '"')
+          rm "$RUNNER_TEMP/dist.p12"
+          security find-identity -v -p codesigning "$KEYCHAIN"
+
+      - name: App ID and App Store profile (fastlane)
+        working-directory: app/ios
+        run: |
+          gem install fastlane --no-document
+          fastlane signing
+
+      - run: flutter pub get
+
+      - name: Flutter build (unsigned)
+        run: flutter build ios --release --no-codesign --build-number=${{ github.run_number }}
+
+      - name: Archive (manual distribution signing)
+        run: |
+          xcodebuild archive \
+            -workspace ios/Runner.xcworkspace -scheme Runner -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/Runner.xcarchive"
+        # The Runner target's Release config signs manually with "Apple Distribution" and the
+        # "CropYard App Store CI" profile (project.pbxproj); Swift-package targets keep their own signing.
+
+      - name: Upload to App Store Connect
+        run: |
+          xcodebuild -exportArchive \
+            -archivePath "$RUNNER_TEMP/Runner.xcarchive" \
+            -exportOptionsPlist ios/ExportOptions.plist \
+            -exportPath "$RUNNER_TEMP/export" \
+            -authenticationKeyPath "$ASC_KEY_PATH" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+
+      - name: Remove API key and signing keychain
+        if: always()
+        run: |
+          rm -rf "$HOME/.appstoreconnect"
+          security delete-keychain "$RUNNER_TEMP/signing.keychain-db" 2>/dev/null || true
+          rm -f "$HOME/Library/MobileDevice/Provisioning Profiles/cropyard-app-store.mobileprovision"

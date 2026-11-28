@@ -240,7 +240,7 @@ class StaffScreen extends StatelessWidget {
               for (final m in snap.data ?? const <Member>[])
                 ListTile(
                   leading: const Icon(Icons.person),
-                  title: Text(m.name.isEmpty ? (m.role == 'owner' ? l.roleOwner : m.uid.substring(0, 6)) : m.name),
+                  title: Text(m.name.isEmpty ? (m.role == 'owner' ? l.roleOwner : (m.uid.length > 6 ? m.uid.substring(0, 6) : m.uid)) : m.name),
                   subtitle: Text('${switch (m.role) { 'owner' => l.roleOwner, 'manager' => l.roleManager, _ => l.roleStaff }} ${m.phone}'),
                   trailing: m.role == 'owner'
                       ? null

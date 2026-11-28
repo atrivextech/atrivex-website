@@ -46,13 +46,26 @@ class Session extends ChangeNotifier {
   StreamSubscription<String>? _tokenSub;
 
   String? get mandiId => mandiIdNotifier.value;
-  String get uid => user?.uid ?? '';
+  String get uid => user?.uid ?? _debugUid ?? '';
+  String? _debugUid;
   Repo? get repo => mandiId == null ? null : Repo(mandiId!);
   bool get isStaffApp => mandiIds.isNotEmpty;
   bool get isFarmerApp => mandiIds.isEmpty && farmerLinks.isNotEmpty;
   bool can(String permission) => member?.can(permission) ?? false;
   bool has(Feature f) => subscription.value.has(f, DateTime.now());
   bool get readOnly => subscription.value.effective(DateTime.now()).mode == AccessMode.readOnly;
+
+  /// Tests and the store-screenshot renderer: act as a signed-in member of [mandi] without Firebase Auth.
+  @visibleForTesting
+  void debugSignIn({required String uid, required Mandi mandi, required Member member}) {
+    _debugUid = uid;
+    mandiIds = [mandi.id];
+    this.mandi = mandi;
+    this.member = member;
+    mandiIdNotifier.value = mandi.id;
+    subscription.value = mandi.subscription;
+    notifyListeners();
+  }
 
   Future<void> start() async {
     if (!firebaseReady) return;

@@ -1,0 +1,1 @@
+First release: farmer accounts, deliveries and bills, interest, cheques and court reminders, cash book, market rates and the farmer app.

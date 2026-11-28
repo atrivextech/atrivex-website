@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
-<!-- CropYard privacy manifest. Keep in sync with the App Store privacy answers in cropyard/store/APP_STORE.md. -->
+<!-- CropYard privacy manifest. Keep in sync with the App Store privacy answers in cropyard/store/STORE_FORMS.md. -->
 <plist version="1.0">
 <dict>
 	<key>NSPrivacyTracking</key>

@@ -46,7 +46,7 @@ class DashboardScreen extends StatelessWidget {
               physics: const NeverScrollableScrollPhysics(),
               mainAxisSpacing: 12,
               crossAxisSpacing: 12,
-              childAspectRatio: 1.35,
+              childAspectRatio: 1.15,
               children: [
                 _StatCard(
                   icon: Icons.account_balance_outlined,
@@ -110,7 +110,11 @@ class _StatCard extends StatelessWidget {
             const Spacer(),
             StreamBuilder<String>(
               stream: stream,
-              builder: (context, snap) => Text(snap.data ?? (stream == null ? '—' : '…'), style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700)),
+              builder: (context, snap) => FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: Alignment.centerLeft,
+                child: Text(snap.data ?? (stream == null ? '—' : '…'), style: theme.textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w700)),
+              ),
             ),
             Text(label, maxLines: 2, overflow: TextOverflow.ellipsis, style: theme.textTheme.bodySmall),
           ]),
