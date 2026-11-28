@@ -44,6 +44,11 @@ class MoreScreen extends StatelessWidget {
                 onTap: () => context.push('/activate'),
               ),
               ListTile(
+                leading: const Icon(Icons.settings_outlined),
+                title: Text(l.settings),
+                onTap: () => context.push('/settings'),
+              ),
+              ListTile(
                 leading: const Icon(Icons.translate),
                 title: Text(l.language),
                 subtitle: Text(nativeLanguageNames[scope.locale.value?.languageCode] ?? ''),

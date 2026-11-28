@@ -1,152 +1,81 @@
-# Tulaa
+# CropYard
 
 **Your market yard, in your pocket.**
 
-A multilingual digital *khata* for agricultural traders (mandis) and the farmers they work with.
-It covers the whole loop that today lives in paper books:
+The digital khata for agricultural traders (mandis) and the farmers they work with. It covers the whole loop that
+lives in paper books today:
 
 > **advance (mungada) → produce delivery by grade → deductions → interest → settlement bill → balance**
-> plus cheque / promissory-note tracking, court-hearing reminders and GPS-based market rates.
+> plus cheques and promissory notes, court-hearing reminders, cash book and day close, godown stock and buyers,
+> and GPS market rates. Farmers get their own free view.
 
-Built by Atrivex Tech. Starts with arecanut (Karnataka) and grows to any crop through crop templates.
+By Atrivex Technology. Arecanut first (Karnataka), any crop through crop templates.
 
-- **Platforms:** Android first, then iOS (one Flutter codebase)
-- **Languages:** ಕನ್ನಡ Kannada · हिन्दी Hindi · English · தமிழ் Tamil · తెలుగు Telugu
-- **Backend:** Firebase (Auth, Firestore, Cloud Functions, Storage, FCM), region `asia-south1` (Mumbai)
-- **Pricing:** Free / Basic ₹499 pm / Premium ₹999 pm · yearly codes ₹4,999 / ₹9,999 — **all prices include 18% GST**
+- **Platforms:** Android and iOS (Flutter 3.50, `material_ui`)
+- **Languages:** ಕನ್ನಡ · हिन्दी · English · தமிழ் · తెలుగు
+- **Backend:** Firebase (Phone Auth, Firestore, Cloud Functions, Storage, FCM, App Check, Crashlytics), region `asia-south1`
+- **Pricing:** Free / Basic ₹499 pm / Premium ₹999 pm · yearly codes ₹4,999 / ₹9,999, **GST included** (`docs/PRICING.md`)
 
-> **Name: Tulaa** (ತುಲಾ · तुला · துலா · తుల), a weighing scale, and the balance of an account.
-> App ID `com.atrivex.cropyard`, activation codes `CYRD-…`. Brand sheet, taglines in 5 languages and store
-> listing text are in [docs/NAMING.md](docs/NAMING.md).
-
-## Folder layout
+## What's in the repo
 
 ```
 cropyard/
-├── README.md                 ← you are here
-├── docs/
-│   ├── NAMING.md             brand name shortlist (5-language check)
-│   ├── PRICING.md            plans, GST-inclusive prices, add-ons, activation-code rules
-│   ├── FEATURES.md           full feature list by plan, incl. "missing" features, roadmap
-│   └── ARCHITECTURE.md       stack, Firestore data model, security, offline, price pipeline
-├── app/                      Flutter app (Android + iOS)
-│   ├── pubspec.yaml
-│   ├── l10n.yaml
-│   ├── tool/add_dependencies.sh
+├── app/                 Flutter app (android/ + ios/ projects, icons, permissions, privacy manifest)
 │   └── lib/
-│       ├── main.dart / app.dart / firebase_options.dart (placeholder)
-│       ├── core/             config (brand, plans), theme, routing, locale, formatting
-│       ├── l10n/             app_en / kn / hi / ta / te .arb
-│       ├── shared/widgets/
-│       └── features/         one folder per module (farmers, ledger, deliveries, …)
-├── functions/                Cloud Functions (TypeScript) — the trusted server side
-│   └── src/
-│       ├── config/           brand, plans & limits (single source of truth), GST
-│       ├── billing/          activation codes (generate / redeem), GST invoices
-│       ├── ledger/           post entries, balances, interest calculation
-│       ├── farmers/          add farmer (enforces plan limits)
-│       ├── prices/           daily market-price fetch, nearest-market search
-│       └── reminders/        hearing / cheque / due / plan-expiry notifications
-├── data/
-│   ├── crops/                crop templates (grades, units, quality fields, deductions)
-│   └── markets/              APMC market master (lat/long) — how to build it
-├── rules-tests/              Firestore security-rules tests (emulator)
-├── admin/                    Atrivex admin panel (activation codes, subscriptions, resellers)
-├── firebase.json
-├── firestore.rules
+│       ├── core/        config (brand, plans), session, routing, theme, locale, security (app lock), formatting
+│       ├── data/        models, Firestore repo, Cloud Function API, offline outbox, crop templates
+│       ├── features/    auth · onboarding · dashboard · farmers · deliveries & bills · cheques · court cases ·
+│       │                expenses · day book · day close · stock & buyers · reports & Excel · market rates ·
+│       │                farmer app · settings & staff · activation codes
+│       └── l10n/        app_en / kn / hi / ta / te .arb
+├── functions/           Cloud Functions (TypeScript): every money and plan-limited write
+├── firestore.rules      security rules (plan limits enforced here too)
+├── storage.rules
 ├── firestore.indexes.json
-└── storage.rules
+├── rules-tests/         security-rules tests against the Firestore emulator
+├── data/                crop templates, market master
+├── branding/            logo sources and exports
+├── store/               App Store and Google Play texts, privacy answers, release checklist
+├── admin/               Atrivex admin panel (planned)
+└── docs/                naming/brand sheet, pricing, features by plan, architecture
 ```
 
-## Getting started
+## Features (all implemented)
 
-### 1. Tools
+| Area | What works |
+|---|---|
+| Sign-in | Mobile number + OTP for owners, staff and farmers. Language chosen on first launch |
+| Onboarding | "I run a mandi" → mandi setup (state, GSTIN, main crop) with a 30-day Premium trial. Farmers are linked automatically by their verified number |
+| Farmers | List, search, totals; add with consent; archive/reactivate; Excel import with opening balances (plan limits enforced on the server) |
+| Ledger | Advance, repayment, interest, adjustment, reversal. Append-only and idempotent, with an **offline outbox**. Statement with interest from the server's engine (₹ per ₹100 per month, interest-free days, penalty rate) |
+| Deliveries | Multi-grade entry (bags, gross, tare, sample, moisture, rate) with live preview; server settles the bill and credits the farmer |
+| Bills | Rendered in the user's language and shared as an image (WhatsApp) or PDF, or printed |
+| Recovery | Cheques/promissory notes; court cases (§138 / civil / other, CNR, advocate, fees, next hearing, eCourts link); daily push reminders |
+| Cash | Day book, cash book, day close (locks the day on the server), expenses |
+| Premium trading | Godown stock from settled deliveries, buyers, sales from stock, buyer payments |
+| Market rates | Nearby markets by GPS (not stored) or search; daily prices from the nightly fetch; Premium "send today's rate" push to farmers |
+| Farmer app | Balance and statement from each mandi, confirm or question advances, mandi rates, market rates |
+| Staff | Invite by mobile with role and permissions (ID cards, court cases, interest, day close, export), remove |
+| Plans | Free/Basic/Premium limits enforced in functions and security rules; activation codes (`CYRD-…`) with GST invoices; read-only after expiry |
+| Trust & privacy | Masked ID cards (last 4 + compressed photo, permission-gated), app lock (biometric/PIN), account deletion, Excel export of all data |
 
-- Flutter (stable) — https://docs.flutter.dev/get-started/install
-- Node.js 22 + Firebase CLI: `npm i -g firebase-tools`
-- FlutterFire CLI: `dart pub global activate flutterfire_cli`
+## Quality checks (run in this repo)
 
-### 2. Generate the native Android/iOS folders (one time)
-
-The repo only contains `lib/`, config and assets. Create the platform folders without touching them:
-
-```bash
-cd cropyard/app
-flutter create . --org com.atrivex --project-name cropyard --platforms android,ios
-# → Android applicationId / iOS bundle id: com.atrivex.cropyard (cannot change after the first store upload)
-```
-
-### 3. Add packages (resolves the latest compatible versions)
-
-```bash
-cd cropyard/app
-bash tool/add_dependencies.sh
-```
-
-### 4. Connect Firebase
-
-```bash
-cd cropyard/app
-flutterfire configure --project <your-firebase-project-id>
-```
-
-This overwrites the placeholder `lib/firebase_options.dart`.
-In the Firebase console: enable Authentication (Phone + Google), Firestore (asia-south1),
-Storage, Cloud Messaging, App Check. Switch the project to the **Blaze** plan
-(needed for Functions and Storage; free quotas still apply) and **set a budget alert**.
-
-### 5. Run
-
-```bash
-cd cropyard/app
-flutter gen-l10n
-flutter run
-```
-
-### 6. Cloud Functions and security rules
-
-```bash
-cd cropyard/functions
-npm install
-npm test
-```
-
-```bash
-cd cropyard/rules-tests
-npm install
-npm test
-```
-
-```bash
-cd cropyard
-firebase deploy --only functions,firestore,storage
-```
-
-Secrets (never commit them):
-
-```bash
-firebase functions:secrets:set CODE_PEPPER        # random string used to hash activation codes
-firebase functions:secrets:set DATA_GOV_API_KEY   # data.gov.in key for market prices
-```
-
-## Status
-
-**Project skeleton, verified:**
-
-| Part | State | Checked by |
+| Suite | Command | Result |
 |---|---|---|
-| Docs: naming, pricing (GST included), features by plan, architecture | ✅ | — |
-| Cloud Functions: plans & limits, GST split, activation codes (generate / redeem / revoke), GST invoice numbers, `createMandi`, `addFarmer`, `setFarmerStatus`, `postLedgerEntry` (append-only, idempotent, day-close aware), interest engine, daily prices, daily reminders in 5 languages | ✅ builds | `npm test` in `functions/` — 36 tests |
-| Firestore security rules | ✅ | `npm test` in `rules-tests/` (Firestore emulator, needs Java) — 13 tests |
-| Flutter app shell: 5 languages, theme, navigation, plan gating, GPS nearby markets, activate-code screen, placeholder modules | ✅ | `flutter analyze` clean, `flutter test` — 10 tests (Flutter 3.50, `material_ui`) |
-| Crop templates: arecanut, coffee, pepper, copra, dry chilli, turmeric | ✅ | — |
+| Cloud Functions unit tests | `cd functions && npm test` | 44 passing |
+| Security rules (Firestore emulator, needs Java) | `cd rules-tests && npm install && npm test` | 17 passing |
+| Flutter analyzer | `cd app && flutter analyze` | no issues |
+| Flutter tests (incl. bill rendered in all 5 languages, every module opening) | `cd app && flutter test` | 20 passing |
+| Website (privacy + delete-account pages) | `npx tsc --noEmit` at repo root | passing |
 
-**Next (Phase 1):** sign-in + mandi setup screens, staff invites (function), farmer add/list, ledger entry
-screen with offline outbox, deliveries + settlement bill PDF, cheques/court-case screens, market-rate
-reading from Firestore, Excel export.
+Not run here: Android/iOS release builds. The Android SDK download host is blocked in this environment, and iOS needs Xcode on a Mac.
 
-> Flutter 3.47+ moved Material widgets to the `material_ui` package, so the app imports
-> `package:material_ui/material_ui.dart` and uses `GlobalMaterialLocalizations.delegates` from it.
+## Going live
 
-> This folder lives inside the website repo for now. When the app gets its own repository,
-> move it with `git subtree split --prefix=cropyard` to keep history.
+Follow **`store/RELEASE_CHECKLIST.md`**: create the Firebase project, run `flutterfire configure`, deploy, seed,
+build the Android App Bundle, build the iOS IPA on a Mac, and submit with the texts in `store/APP_STORE.md` and
+`store/PLAY_STORE.md`.
+
+> This folder lives inside the website repo for now. To give the app its own repository with history:
+> `git subtree split --prefix=cropyard -b cropyard-only`.

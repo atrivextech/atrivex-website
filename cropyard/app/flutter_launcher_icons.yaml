@@ -1,0 +1,10 @@
+# App icons from the CropYard logo (cropyard/branding). Regenerate with:
+#   dart run flutter_launcher_icons
+flutter_launcher_icons:
+  android: "launcher_icon"
+  ios: true
+  image_path: "tool/icons/icon-1024.png"
+  remove_alpha_ios: true
+  adaptive_icon_background: "tool/icons/adaptive-background.png"
+  adaptive_icon_foreground: "tool/icons/adaptive-foreground.png"
+  min_sdk_android: 23

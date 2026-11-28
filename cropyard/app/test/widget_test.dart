@@ -9,7 +9,7 @@ void main() {
 
   testWidgets('first launch asks for one of 5 languages, then opens home in that language', (tester) async {
     final locale = await LocaleController.load();
-    await tester.pumpWidget(MandiApp(locale: locale, firebaseReady: false));
+    await tester.pumpWidget(CropYardApp(locale: locale, firebaseReady: false));
     await tester.pumpAndSettle();
 
     for (final name in ['ಕನ್ನಡ', 'हिन्दी', 'English', 'தமிழ்', 'తెలుగు']) {
@@ -29,7 +29,7 @@ void main() {
     for (final code in supportedLanguageCodes) {
       SharedPreferences.setMockInitialValues({'locale': code});
       final locale = await LocaleController.load();
-      await tester.pumpWidget(MandiApp(key: ValueKey(code), locale: locale, firebaseReady: false));
+      await tester.pumpWidget(CropYardApp(key: ValueKey(code), locale: locale, firebaseReady: false));
       await tester.pumpAndSettle();
       expect(find.byType(NavigationBar), findsOneWidget, reason: code);
       expect(tester.takeException(), isNull, reason: code);

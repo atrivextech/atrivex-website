@@ -1,0 +1,33 @@
+{
+  "id": "arecanut",
+  "names": { "en": "Arecanut", "kn": "ಅಡಿಕೆ", "hi": "सुपारी", "ta": "பாக்கு", "te": "వక్క" },
+  "agmarknetCommodity": "Arecanut(Betelnut/Supari)",
+  "rateUnit": "quintal",
+  "weightUnit": "kg",
+  "packaging": { "unit": "bag", "defaultTareKgPerBag": 0.5 },
+  "grades": [
+    { "id": "rashi", "names": { "en": "Rashi", "kn": "ರಾಶಿ" } },
+    { "id": "bette", "names": { "en": "Bette", "kn": "ಬೆಟ್ಟೆ" } },
+    { "id": "chali_new", "names": { "en": "Chali (new)", "kn": "ಹೊಸ ಚಾಲಿ" } },
+    { "id": "chali_old", "names": { "en": "Chali (old)", "kn": "ಹಳೆ ಚಾಲಿ" } },
+    { "id": "saraku", "names": { "en": "Saraku", "kn": "ಸರಕು" } },
+    { "id": "gorabalu", "names": { "en": "Gorabalu", "kn": "ಗೊರಬಲು" } },
+    { "id": "kempugotu", "names": { "en": "Kempugotu", "kn": "ಕೆಂಪುಗೋಟು" } },
+    { "id": "bilegotu", "names": { "en": "Bilegotu", "kn": "ಬಿಳೆಗೋಟು" } },
+    { "id": "api", "names": { "en": "Api", "kn": "ಅಪಿ" } },
+    { "id": "koka", "names": { "en": "Koka", "kn": "ಕೋಕಾ" } },
+    { "id": "patora", "names": { "en": "Patora", "kn": "ಪಟೋರ" } },
+    { "id": "rashi_idi", "names": { "en": "Rashi Idi", "kn": "ರಾಶಿ ಇಡಿ" } }
+  ],
+  "qualityFields": [
+    { "id": "moisturePct", "type": "percent", "names": { "en": "Moisture %", "kn": "ತೇವಾಂಶ %" } },
+    { "id": "sampleKg", "type": "kg", "names": { "en": "Sample cut (kg)", "kn": "ಮಾದರಿ (ಕೆ.ಜಿ)" } }
+  ],
+  "defaultDeductions": [
+    { "code": "hamali", "type": "perBag", "valuePaise": 0 },
+    { "code": "commission", "type": "percent", "valueBps": 0 },
+    { "code": "marketFee", "type": "percent", "valueBps": 0 },
+    { "code": "transport", "type": "flat", "valuePaise": 0 }
+  ],
+  "notes": "Grade list and Kannada spellings to be confirmed with pilot mandis (Shivamogga, Sirsi, Sagar, Channagiri, Puttur). Deduction values are set by each mandi."
+}

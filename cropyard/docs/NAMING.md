@@ -1,82 +1,61 @@
-# Brand sheet: Tulaa ✅ final
+# Brand sheet: CropYard ✅ final
 
 | | |
 |---|---|
-| **Name** | **Tulaa** (always spelled with a double "a"; "Tulaa by Atrivex" where space allows) |
-| **Tagline** | **Every kilo, every rupee — balanced.** |
-| **Meaning** | *Tula* is the **weighing scale** (and Libra) in Kannada, Hindi, Tamil and Telugu. It stands for both the scale on the mandi floor and the account **balance**. |
-| **One-liner** | A multilingual digital khata connecting farmers and mandis through clear accounts, crop settlements and local market rates. |
-| **App ID** | `com.atrivex.tulaa` (Android applicationId and iOS bundle id; cannot change after the first store upload) |
-| **Activation codes** | `TULA-B12-XXXX-XXXX` / `TULA-P12-XXXX-XXXX` |
-| **Invoice series** | `TUL/2026-27/000001` |
+| **Name** | **CropYard** (one word, capital C and Y) |
+| **Tagline** | **Your market yard, in your pocket.** |
+| **Meaning** | "Market yard" / "APMC yard" is the word farmers and traders across India already use for the mandi. *Crop* + *Yard* = every crop, one yard. |
+| **One-liner** | The digital khata for mandis and farmers: advances, crop bills by grade, interest, court-date reminders and market rates. |
+| **App ID** | `com.atrivex.cropyard` (Android and iOS; cannot change after the first store upload) |
+| **Activation codes** | `CYRD-B12-XXXX-XXXX` / `CYRD-P12-XXXX-XXXX` |
+| **Invoice series** | `CYD/2026-27/000001` |
+| **Store title** | CropYard: Mandi Khata & Rates |
 | **Company** | Atrivex Technology Private Limited |
 
-## Name in each script
+## Name and tagline in the 5 languages
 
-| English | ಕನ್ನಡ | हिन्दी | தமிழ் | తెలుగు |
-|---|---|---|---|---|
-| Tulaa | ತುಲಾ | तुला | துலா | తుల |
+⚠️ A native speaker must check these before print or store release.
 
-The Latin "Tulaa" wordmark is the logo everywhere. The native-script name is used as the app label on the
-phone when that language is selected (`appName` in `app/lib/l10n/app_*.arb`).
-
-## Tagline in the 5 languages
-
-| Language | Tagline |
-|---|---|
-| English | Every kilo, every rupee — balanced. |
-| ಕನ್ನಡ | ಪ್ರತಿ ಕಿಲೋ, ಪ್ರತಿ ರೂಪಾಯಿ — ಸರಿಯಾದ ಲೆಕ್ಕ |
-| हिन्दी | हर किलो, हर रुपया — पूरा हिसाब |
-| தமிழ் | ஒவ்வொரு கிலோவும், ஒவ்வொரு ரூபாயும் — சரியான கணக்கு |
-| తెలుగు | ప్రతి కిలో, ప్రతి రూపాయి — సరైన లెక్క |
-
-⚠️ A native speaker of each language must check these four translations before print or store release.
-
-## Play Store / App Store listing
-
-| Language | Title (≤ 30) | Short description (≤ 80) |
+| Language | App name on the phone | Tagline |
 |---|---|---|
-| English | Tulaa: Mandi Khata & Rates | Farmer advances, crop bills, interest & market rates for mandis. 5 languages. |
-| ಕನ್ನಡ | ತುಲಾ – ಮಂಡಿ ಲೆಕ್ಕ ಮತ್ತು ದರ | ರೈತರ ಮುಂಗಡ, ಬೆಳೆ ಬಿಲ್, ಬಡ್ಡಿ, ಮಾರುಕಟ್ಟೆ ದರ — ಮಂಡಿಗಳಿಗೆ ಡಿಜಿಟಲ್ ಲೆಕ್ಕ |
-| हिन्दी | तुला – मंडी खाता और भाव | किसान एडवांस, फसल बिल, ब्याज और मंडी भाव — मंडियों के लिए डिजिटल खाता |
-| தமிழ் | துலா – மண்டி கணக்கு & விலை | விவசாயி முன்பணம், பயிர் பில், வட்டி, சந்தை விலை — மண்டிகளுக்கான டிஜிட்டல் கணக்கு |
-| తెలుగు | తుల – మండీ ఖాతా & ధరలు | రైతు అడ్వాన్సులు, పంట బిల్లులు, వడ్డీ, మార్కెట్ ధరలు — మండీల కోసం డిజిటల్ ఖాతా |
+| English | CropYard | Your market yard, in your pocket. |
+| ಕನ್ನಡ | ಕ್ರಾಪ್‌ಯಾರ್ಡ್ | ನಿಮ್ಮ ಮಾರುಕಟ್ಟೆ ಯಾರ್ಡ್, ನಿಮ್ಮ ಕೈಯಲ್ಲೇ |
+| हिन्दी | क्रॉपयार्ड | आपका मंडी यार्ड, आपकी जेब में |
+| தமிழ் | க்ராப்யார்டு | உங்கள் சந்தை யார்டு, உங்கள் கையில் |
+| తెలుగు | క్రాప్‌యార్డ్ | మీ మార్కెట్ యార్డ్, మీ చేతిలోనే |
 
-Store wording: call money given to farmers **"advances" / *mungada***, never "loans"
-(Google Play has a separate, strict policy for personal-loan apps in India).
+## Logo (`branding/`)
 
-## Visual direction
+A sunrise over a market-yard field, with **paddy, arecanut and chilli** growing together (many crops, one yard).
+The palette is bright and warm, chosen to stand out to farmers on a crowded home screen.
 
-- **Icon:** a simple balance scale, with an arecanut or grain on one pan and a ₹ coin on the other
-- **Colours:** areca green `#1B7F3B` (primary), harvest gold `#E0A100` (accent). These match `AppTheme` in the app.
-- **Wordmark:** lowercase `tulaa`, rounded sans-serif, with the double "a" visually balanced
-
-## Domains and handles (checked 28 Nov 2026)
-
-| Domain | Status |
+| File | Use |
 |---|---|
-| tulaa.com, tulaa.app, tulaa.co, tulaa.ai | ❌ taken |
-| **gettulaa.com** | ✅ available (recommended main site) |
-| **tulaa.org** | ✅ available |
-| tulaaapp.com | ✅ available |
-| tulaa.in, tulaa.co.in | not checked (the registrar used doesn't support .in); check at an Indian registrar |
+| `logo/cropyard-icon.svg` / `cropyard-icon-1024.png` | Master app icon (square; stores apply their own corner mask) |
+| `logo/cropyard-icon-rounded.svg` / `-512.png` | Web, documents, the in-app logo |
+| `logo/cropyard-logo-horizontal.svg` / `.png` | Icon + wordmark + tagline (letterheads, website, bills) |
+| `logo/android-adaptive-foreground.png` / `-background.png` | Android adaptive icon layers |
+| `logo/play-store-icon-512.png` | Google Play listing icon |
+| `logo/play-feature-graphic.png` | Google Play feature graphic (1024×500) |
 
-Also reserve: Instagram / YouTube / X / Facebook `@tulaa.app` or `@gettulaa`, and a WhatsApp Business number.
-Until a separate site exists, a page at `atrivextech.com/products/tulaa` works.
+Regenerate everything with `python3 make_logo.py && node render.js` (in `branding/`), then the app icons with
+`dart run flutter_launcher_icons` (in `app/`).
 
-## Known risk and how we handle it
+| Colour | Hex | Use |
+|---|---|---|
+| Field green | `#1B7F3B` | Primary, "Crop" in the wordmark |
+| Harvest gold | `#E08A00` | Accent, "Yard" in the wordmark |
+| Sun | `#FFB300` | Illustration |
+| Chilli red | `#E53935` | Illustration only |
 
-A Kenyan agri-fintech startup also called **Tulaa** (input credit for smallholder farmers, about 2016–2020) has
-since shut down; some reports mention fraud allegations. It owns `tulaa.com`. Atrivex chose to keep the name.
-To stay clearly separate:
+The wordmark font is Inter ExtraBold.
 
-1. Always present it as **"Tulaa by Atrivex"**, India-focused, with Kannada, Hindi, Tamil and Telugu visible in marketing.
-2. **File an Indian trademark** for "Tulaa" (word and logo) in classes **9, 36 and 42** as early as possible,
-   after a search on the IP India portal.
-3. Use the Atrivex company name in the store listing's developer name and on every invoice.
-4. Don't use Africa-related keywords or credit-marketplace wording in store copy.
+## Domains (checked 28 Nov 2026)
 
-## Names considered (for the record)
+`cropyard.app` is available (`cropyard.com` is taken). Also check `cropyard.in` at an Indian registrar.
+Until then the app's legal pages live at `atrivextech.com/cropyard/…`.
 
-Raasi, Saraku, Santhe, Dhara, TulaKhata, TulaMandi. Already taken by others: MandiMitra, MandiSetu,
-Fasal Saathi, Vyapar Khata, CropCircle, Saakh, eSuggi, Kaata, Namma Sandhai.
+## Names considered before
+
+Tulaa (defunct Kenyan agri-fintech with the same name), Dhanya, CropChakra, Mandiyo, CropClan, CropBridge, Raasi.
+CropCircle was rejected: an existing Google Play mandi-price app already uses it.

@@ -2,28 +2,23 @@ import 'package:flutter/widgets.dart';
 
 import '../config/plans.dart';
 import '../locale/locale_controller.dart';
+import '../session/session.dart';
 
 /// App-wide services, available to every screen via `AppScope.of(context)`.
 class AppScope extends InheritedWidget {
-  const AppScope({
-    super.key,
-    required this.locale,
-    required this.firebaseReady,
-    required this.subscription,
-    required this.mandiId,
-    required super.child,
-  });
+  const AppScope({super.key, required this.locale, required this.session, required super.child});
 
   final LocaleController locale;
+  final Session session;
 
   /// False until `flutterfire configure` has been run (see README).
-  final bool firebaseReady;
+  bool get firebaseReady => session.firebaseReady;
 
-  /// The current mandi's subscription (from mandis/{id}.subscription once signed in).
-  final ValueNotifier<SubscriptionState> subscription;
+  /// The current mandi's subscription (mandis/{id}.subscription).
+  ValueNotifier<SubscriptionState> get subscription => session.subscription;
 
-  /// The mandi the signed-in user is working in (null before sign-in / mandi setup).
-  final ValueNotifier<String?> mandiId;
+  /// The mandi the signed-in user is working in.
+  ValueNotifier<String?> get mandiId => session.mandiIdNotifier;
 
   static AppScope of(BuildContext context) {
     final scope = context.dependOnInheritedWidgetOfExactType<AppScope>();
@@ -32,9 +27,5 @@ class AppScope extends InheritedWidget {
   }
 
   @override
-  bool updateShouldNotify(AppScope oldWidget) =>
-      locale != oldWidget.locale ||
-      firebaseReady != oldWidget.firebaseReady ||
-      subscription != oldWidget.subscription ||
-      mandiId != oldWidget.mandiId;
+  bool updateShouldNotify(AppScope oldWidget) => locale != oldWidget.locale || session != oldWidget.session;
 }

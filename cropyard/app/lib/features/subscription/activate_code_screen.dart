@@ -1,4 +1,5 @@
 import 'package:cloud_functions/cloud_functions.dart';
+import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
@@ -12,6 +13,10 @@ import '../more/modules.dart';
 /// "Have an activation code?" — codes are bought outside the app (UPI/bank transfer to
 /// Atrivex, or through a reseller). There is deliberately no buy button or payment link here
 /// (app-store payment rules); the screen only compares plans and redeems a code.
+///
+/// On iOS the code field is hidden entirely: App Store guideline 3.1.1 does not allow unlocking
+/// features with license keys inside the app. iOS users see their current plan, which follows their
+/// account (codes are redeemed on Android or by Atrivex support).
 class ActivateCodeScreen extends StatefulWidget {
   const ActivateCodeScreen({super.key});
 
@@ -81,6 +86,11 @@ class _ActivateCodeScreenState extends State<ActivateCodeScreen> {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          _CurrentPlan(),
+          const SizedBox(height: 16),
+          if (defaultTargetPlatform == TargetPlatform.iOS) ...[
+            Text(l.planManagedOutside),
+          ] else ...[
           Text(l.haveActivationCode, style: Theme.of(context).textTheme.titleLarge),
           const SizedBox(height: 12),
           TextField(
@@ -96,10 +106,33 @@ class _ActivateCodeScreenState extends State<ActivateCodeScreen> {
           const SizedBox(height: 12),
           FilledButton(onPressed: _busy ? null : _redeem, child: Text(l.activate)),
           if (_message != null) Padding(padding: const EdgeInsets.only(top: 12), child: Text(_message!)),
+          ],
           const SizedBox(height: 24),
           for (final id in [PlanId.basic, PlanId.premium]) _PlanCard(plan: plans[id]!),
         ],
       ),
+    );
+  }
+}
+
+class _CurrentPlan extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    return ValueListenableBuilder<SubscriptionState>(
+      valueListenable: AppScope.of(context).subscription,
+      builder: (context, sub, _) {
+        final now = DateTime.now();
+        final eff = sub.effective(now);
+        final until = sub.trialDaysLeft(now) != null ? sub.trialEndsAt : sub.validUntil;
+        return Card(
+          child: ListTile(
+            leading: const Icon(Icons.workspace_premium_outlined),
+            title: Text('${l.currentPlan}: ${planName(l, eff.plan)}'),
+            subtitle: until == null ? null : Text(l.validUntil(DateFormat.yMMMd(Localizations.localeOf(context).languageCode).format(until))),
+          ),
+        );
+      },
     );
   }
 }
