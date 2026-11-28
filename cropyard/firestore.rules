@@ -1,0 +1,159 @@
+rules_version = '2';
+
+// Money, balances, counts, subscriptions, codes and invoices are written ONLY by Cloud Functions
+// (Admin SDK bypasses these rules). Clients get read access scoped to their mandi, and write
+// access only to records that don't affect money or plan limits.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isAdmin() { return signedIn() && request.auth.token.admin == true; }
+
+    function memberPath(m) { return /databases/$(database)/documents/mandis/$(m)/members/$(request.auth.uid); }
+    function isMember(m) { return signedIn() && exists(memberPath(m)); }
+    function member(m) { return get(memberPath(m)).data; }
+    function isOwner(m) { return isMember(m) && member(m).role == 'owner'; }
+    function isManager(m) { return isMember(m) && member(m).role in ['owner', 'manager']; }
+    function can(m, p) {
+      return isMember(m) && (member(m).role == 'owner' || member(m).get('permissions', {}).get(p, false) == true);
+    }
+
+    // A farmer using the farmer app, linked to their account in mandi m.
+    function accessPath(m) { return /databases/$(database)/documents/mandis/$(m)/farmerAccess/$(request.auth.uid); }
+    function isLinkedFarmer(m) { return signedIn() && exists(accessPath(m)); }
+    function myFarmerId(m) { return get(accessPath(m)).data.farmerId; }
+
+    // Plan checks (same rules as effectivePlan in functions/src/config/plans.ts; 7-day grace).
+    function sub(m) { return get(/databases/$(database)/documents/mandis/$(m)).data.subscription; }
+    function nowMs() { return request.time.toMillis(); }
+    function trialEnd(m) { return sub(m).get('trialEndsAt', 0) == null ? 0 : sub(m).get('trialEndsAt', 0); }
+    function paidUntil(m) { return sub(m).get('validUntil', 0) == null ? 0 : sub(m).get('validUntil', 0); }
+    function isPremium(m) { return nowMs() < trialEnd(m) || (sub(m).plan == 'premium' && nowMs() <= paidUntil(m) + 604800000); }
+    function isPaid(m) { return isPremium(m) || (sub(m).plan == 'basic' && nowMs() <= paidUntil(m) + 604800000); }
+    function openCases(m) { return get(/databases/$(database)/documents/mandis/$(m)).data.get('counts', {}).get('courtCases', 0); }
+
+    function changesOnly(keys) { return request.resource.data.diff(resource.data).affectedKeys().hasOnly(keys); }
+    function stamped() { return request.resource.data.updatedBy == request.auth.uid; }
+
+    match /users/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      // mandiIds / farmerLinks are written by functions only.
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['name', 'phone', 'locale', 'fcmTokens', 'createdAt', 'updatedAt'])
+        && (!('locale' in request.resource.data) || request.resource.data.locale in ['kn', 'hi', 'en', 'ta', 'te']);
+      allow update: if signedIn() && request.auth.uid == uid
+        && changesOnly(['name', 'phone', 'locale', 'fcmTokens', 'updatedAt'])
+        && (!('locale' in request.resource.data) || request.resource.data.locale in ['kn', 'hi', 'en', 'ta', 'te']);
+      allow delete: if false;
+    }
+
+    match /mandis/{m} {
+      allow read: if isMember(m) || isAdmin();
+      // createMandi function only (sets owner, trial, counts).
+      allow create, delete: if false;
+      // Owner can edit profile and settings — never subscription, counts, crops or owner.
+      allow update: if isOwner(m)
+        && changesOnly(['name', 'village', 'address', 'district', 'gstin', 'settings', 'updatedAt', 'updatedBy'])
+        && stamped();
+
+      match /members/{uid} {
+        allow read: if isMember(m);
+        allow write: if false; // staff invites go through a function (enforces the staff limit)
+      }
+
+      match /farmerAccess/{uid} {
+        allow read: if signedIn() && request.auth.uid == uid;
+        allow write: if false;
+      }
+
+      match /farmers/{farmerId} {
+        allow read: if isMember(m) || (isLinkedFarmer(m) && myFarmerId(m) == farmerId);
+        allow create, delete: if false; // addFarmer / setFarmerStatus functions (plan limits)
+        allow update: if isMember(m) && stamped()
+          && changesOnly(['name', 'village', 'locale', 'guarantor', 'photoPath', 'ids', 'notes', 'updatedAt', 'updatedBy'])
+          && (!request.resource.data.diff(resource.data).affectedKeys().hasAny(['ids']) || can(m, 'viewIds'));
+      }
+
+      // Append-only money ledger: postLedgerEntry function only.
+      match /ledger/{entryId} {
+        allow read: if isMember(m) || (isLinkedFarmer(m) && resource.data.farmerId == myFarmerId(m));
+        allow write: if false;
+      }
+
+      match /deliveries/{id} {
+        allow read: if isMember(m) || (isLinkedFarmer(m) && resource.data.farmerId == myFarmerId(m));
+        allow create: if isMember(m) && request.resource.data.createdBy == request.auth.uid
+          && request.resource.data.get('settlementEntryId', null) == null;
+        // Editable until settled; settlement is posted by a function.
+        allow update: if isMember(m) && resource.data.get('settlementEntryId', null) == null
+          && request.resource.data.get('settlementEntryId', null) == null && stamped();
+        allow delete: if false;
+      }
+
+      match /cheques/{id} {
+        allow read: if isMember(m);
+        allow create, update: if isMember(m) && isPaid(m);
+        allow delete: if isManager(m);
+      }
+
+      match /courtCases/{id} {
+        allow read: if can(m, 'viewCases');
+        // Basic: up to 5 open cases (counted by the onCourtCaseWritten trigger). Premium: unlimited.
+        allow create: if can(m, 'viewCases') && isPaid(m) && (isPremium(m) || openCases(m) < 5);
+        allow update: if can(m, 'viewCases') && isPaid(m);
+        allow delete: if isOwner(m);
+      }
+
+      match /expenses/{id} {
+        allow read: if isMember(m);
+        allow create: if isMember(m) && isPaid(m) && request.resource.data.createdBy == request.auth.uid;
+        allow update, delete: if isManager(m);
+      }
+
+      match /dayClose/{dayKey} {
+        allow read: if isMember(m);
+        allow write: if false; // closeDay function only; a closed day stays closed
+      }
+
+      match /rateBroadcasts/{id} {
+        allow read: if isMember(m) || isLinkedFarmer(m);
+        allow create: if isManager(m) && isPremium(m) && request.resource.data.createdBy == request.auth.uid;
+        allow update, delete: if false;
+      }
+
+      // Premium trading side and audit log: written by functions.
+      match /stock/{id} { allow read: if isMember(m); allow write: if false; }
+      match /buyers/{id} {
+        allow read: if isMember(m);
+        allow write: if false;
+        match /payments/{p} { allow read: if isMember(m); allow write: if false; }
+      }
+      match /sales/{id} { allow read: if isMember(m); allow write: if false; }
+      match /audit/{id} { allow read: if isOwner(m); allow write: if false; }
+    }
+
+    // Public reference data.
+    match /cropTemplates/{id} { allow read: if signedIn(); allow write: if false; }
+    match /markets/{id} { allow read: if signedIn(); allow write: if false; }
+    match /prices/{day} {
+      allow read: if signedIn();
+      allow write: if false;
+      match /markets/{marketId} { allow read: if signedIn(); allow write: if false; }
+    }
+
+    // Staff invites: the owner sees their mandi's invites; written by functions.
+    match /invites/{id} {
+      allow read: if signedIn() && isOwner(resource.data.mandiId);
+      allow write: if false;
+    }
+
+    // Billing.
+    match /invoices/{id} {
+      allow read: if isAdmin() || (signedIn() && isOwner(resource.data.buyer.mandiId));
+      allow write: if false;
+    }
+    match /activationCodes/{hash} { allow read: if isAdmin(); allow write: if false; }
+    match /counters/{id} { allow read, write: if false; }
+    match /rateLimits/{uid} { allow read, write: if false; }
+  }
+}

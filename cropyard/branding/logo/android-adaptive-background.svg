@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024"><defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#FFF8E1"/><stop offset=".62" stop-color="#FFE7A3"/></linearGradient>
+  <radialGradient id="sun" cx=".5" cy=".45" r=".6">
+    <stop offset="0" stop-color="#FFD54F"/><stop offset="1" stop-color="#FF9F00"/></radialGradient>
+  <linearGradient id="grain" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#FFE57F"/><stop offset="1" stop-color="#F9A825"/></linearGradient>
+  <radialGradient id="areca" cx=".35" cy=".35" r=".75">
+    <stop offset="0" stop-color="#FFC046"/><stop offset="1" stop-color="#EF6C00"/></radialGradient>
+  <linearGradient id="chilli" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#FF5252"/><stop offset="1" stop-color="#C62828"/></linearGradient>
+  <clipPath id="front"><path d="M-1000 800 L0 800 C 300 735, 724 735, 1024 800 L2024 800 V2024 H-1000 Z"/></clipPath>
+</defs><g transform="translate(512 512) scale(0.64) translate(-512 -512)"><rect x="-1000" y="-1000" width="3024" height="1720" fill="#FFF8E1"/><rect width="1024" height="1024" fill="url(#sky)"/><circle cx="512" cy="470" r="250" fill="url(#sun)"/><path d="M-1000 720 L0 720 C 260 640, 764 640, 1024 720 L2024 720 V2024 H-1000 Z" fill="#2E7D32"/><path d="M-1000 800 L0 800 C 300 735, 724 735, 1024 800 L2024 800 V2024 H-1000 Z" fill="#4CAF50"/><g clip-path="url(#front)"><line x1="447" y1="742" x2="-300" y2="1040" stroke="#2E7D32" stroke-width="12" opacity=".55"/><line x1="461" y1="742" x2="-130" y2="1040" stroke="#2E7D32" stroke-width="12" opacity=".55"/><line x1="474" y1="742" x2="40" y2="1040" stroke="#2E7D32" stroke-width="12" opacity=".55"/><line x1="488" y1="742" x2="210" y2="1040" stroke="#2E7D32" stroke-width="12" opacity=".55"/><line x1="501" y1="742" x2="380" y2="1040" stroke="#2E7D32" stroke-width="12" opacity=".55"/><line x1="515" y1="742" x2="550" y2="1040" stroke="#2E7D32" stroke-width="12" opacity=".55"/><line x1="529" y1="742" x2="720" y2="1040" stroke="#2E7D32" stroke-width="12" opacity=".55"/><line x1="542" y1="742" x2="890" y2="1040" stroke="#2E7D32" stroke-width="12" opacity=".55"/><line x1="556" y1="742" x2="1060" y2="1040" stroke="#2E7D32" stroke-width="12" opacity=".55"/><line x1="569" y1="742" x2="1230" y2="1040" stroke="#2E7D32" stroke-width="12" opacity=".55"/></g></g></svg>
