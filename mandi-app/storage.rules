@@ -1,0 +1,54 @@
+rules_version = '2';
+
+// ID cards and court documents are the most sensitive data in the app.
+// Access is checked against the member's permissions in Firestore.
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function memberDoc(m) {
+      return firestore.get(/databases/(default)/documents/mandis/$(m)/members/$(request.auth.uid));
+    }
+    function isMember(m) {
+      return request.auth != null && firestore.exists(/databases/(default)/documents/mandis/$(m)/members/$(request.auth.uid));
+    }
+    function can(m, p) {
+      return isMember(m) && (memberDoc(m).data.role == 'owner' || memberDoc(m).data.get('permissions', {}).get(p, false) == true);
+    }
+    function smallImageOrPdf(maxMb) {
+      return request.resource.size < maxMb * 1024 * 1024
+        && (request.resource.contentType.matches('image/.*') || request.resource.contentType == 'application/pdf');
+    }
+
+    // Farmer ID cards (masked Aadhaar, voter ID, ration card). Compressed on the phone to ~100 KB.
+    match /mandis/{m}/farmers/{farmerId}/ids/{file} {
+      allow read: if can(m, 'viewIds');
+      allow create: if can(m, 'viewIds') && smallImageOrPdf(2);
+      allow update: if false;
+      allow delete: if memberDoc(m).data.role == 'owner';
+    }
+
+    // Court case documents.
+    match /mandis/{m}/cases/{caseId}/{file} {
+      allow read: if can(m, 'viewCases');
+      allow create: if can(m, 'viewCases') && smallImageOrPdf(5);
+      allow update: if false;
+      allow delete: if memberDoc(m).data.role == 'owner';
+    }
+
+    // Generated bills / statements (PDF) and farmer photos.
+    match /mandis/{m}/bills/{file} {
+      allow read: if isMember(m);
+      allow create: if isMember(m) && request.resource.size < 2 * 1024 * 1024 && request.resource.contentType == 'application/pdf';
+      allow update, delete: if false;
+    }
+    match /mandis/{m}/photos/{file} {
+      allow read: if isMember(m);
+      allow create: if isMember(m) && request.resource.size < 1024 * 1024 && request.resource.contentType.matches('image/.*');
+      allow update, delete: if false;
+    }
+
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

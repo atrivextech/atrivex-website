@@ -1,0 +1,23 @@
+{
+  "id": "coffee",
+  "names": { "en": "Coffee", "kn": "ಕಾಫಿ", "hi": "कॉफ़ी", "ta": "காபி", "te": "కాఫీ" },
+  "agmarknetCommodity": "Coffee",
+  "rateUnit": "bag50kg",
+  "weightUnit": "kg",
+  "packaging": { "unit": "bag", "defaultTareKgPerBag": 0.6 },
+  "grades": [
+    { "id": "arabica_parchment", "names": { "en": "Arabica Parchment" } },
+    { "id": "arabica_cherry", "names": { "en": "Arabica Cherry" } },
+    { "id": "robusta_parchment", "names": { "en": "Robusta Parchment" } },
+    { "id": "robusta_cherry", "names": { "en": "Robusta Cherry" } }
+  ],
+  "qualityFields": [
+    { "id": "outturnPct", "type": "percent", "names": { "en": "Outturn %" } },
+    { "id": "moisturePct", "type": "percent", "names": { "en": "Moisture %" } }
+  ],
+  "defaultDeductions": [
+    { "code": "hamali", "type": "perBag", "valuePaise": 0 },
+    { "code": "commission", "type": "percent", "valueBps": 0 }
+  ],
+  "notes": "Curing works settle on outturn (clean coffee %). Chikkamagaluru, Kodagu, Hassan."
+}

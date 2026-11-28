@@ -1,0 +1,18 @@
+{
+  "id": "pepper",
+  "names": { "en": "Black pepper", "kn": "ಕಾಳುಮೆಣಸು", "hi": "काली मिर्च", "ta": "மிளகு", "te": "మిరియాలు" },
+  "agmarknetCommodity": "Black pepper",
+  "rateUnit": "quintal",
+  "weightUnit": "kg",
+  "packaging": { "unit": "bag", "defaultTareKgPerBag": 0.5 },
+  "grades": [
+    { "id": "ungarbled", "names": { "en": "Ungarbled" } },
+    { "id": "garbled", "names": { "en": "Garbled" } }
+  ],
+  "qualityFields": [
+    { "id": "moisturePct", "type": "percent", "names": { "en": "Moisture %" } },
+    { "id": "bulkDensityGL", "type": "number", "names": { "en": "Bulk density (g/L)" } },
+    { "id": "lightBerriesPct", "type": "percent", "names": { "en": "Light berries %" } }
+  ],
+  "defaultDeductions": [{ "code": "commission", "type": "percent", "valueBps": 0 }]
+}

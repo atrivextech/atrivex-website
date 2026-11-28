@@ -1,0 +1,15 @@
+{
+  "id": "copra",
+  "names": { "en": "Copra", "kn": "ಕೊಬ್ಬರಿ", "hi": "खोपरा", "ta": "கொப்பரை", "te": "ఎండు కొబ్బరి" },
+  "agmarknetCommodity": "Copra",
+  "rateUnit": "quintal",
+  "weightUnit": "kg",
+  "packaging": { "unit": "bag", "defaultTareKgPerBag": 0.5 },
+  "grades": [
+    { "id": "milling", "names": { "en": "Milling copra" } },
+    { "id": "ball", "names": { "en": "Ball copra (edible)" } }
+  ],
+  "qualityFields": [{ "id": "moisturePct", "type": "percent", "names": { "en": "Moisture %" } }],
+  "defaultDeductions": [{ "code": "commission", "type": "percent", "valueBps": 0 }],
+  "notes": "Tiptur, Arsikere (Karnataka); Pollachi (Tamil Nadu)."
+}

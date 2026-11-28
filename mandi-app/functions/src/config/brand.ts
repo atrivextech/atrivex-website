@@ -1,0 +1,21 @@
+/**
+ * Brand + seller details. The product name is not final (see docs/NAMING.md):
+ * change it here, in app/lib/core/config/brand.dart and in the ARB files.
+ */
+export const BRAND = {
+  name: 'Tulaa',
+  /** Prefix printed on activation codes, e.g. TULA-P12-7KQ4-X9MP. */
+  codePrefix: 'TULA',
+} as const;
+
+/** Seller printed on GST invoices (same details as atrivextech.com/impressum). */
+export const SELLER = {
+  legalName: 'Atrivex Technology Private Limited',
+  address: 'Site No. 7, Bhuvaneshwari Layout B, Nagnathpura, Electronics City, Bengaluru 560100, Karnataka',
+  gstin: '29ABFCA1297C1ZQ',
+  /** GST state code of the seller (29 = Karnataka). Decides CGST+SGST vs IGST. */
+  stateCode: '29',
+  /** SAC code for the subscription service. Confirm with your CA before issuing invoices. */
+  sac: 'TO_CONFIRM_WITH_CA',
+  invoicePrefix: 'TUL',
+} as const;

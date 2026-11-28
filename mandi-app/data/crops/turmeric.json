@@ -1,0 +1,15 @@
+{
+  "id": "turmeric",
+  "names": { "en": "Turmeric", "kn": "ಅರಿಶಿನ", "hi": "हल्दी", "ta": "மஞ்சள்", "te": "పసుపు" },
+  "agmarknetCommodity": "Turmeric",
+  "rateUnit": "quintal",
+  "weightUnit": "kg",
+  "packaging": { "unit": "bag", "defaultTareKgPerBag": 0.5 },
+  "grades": [
+    { "id": "finger", "names": { "en": "Finger" } },
+    { "id": "bulb", "names": { "en": "Bulb" } }
+  ],
+  "qualityFields": [{ "id": "moisturePct", "type": "percent", "names": { "en": "Moisture %" } }],
+  "defaultDeductions": [{ "code": "commission", "type": "percent", "valueBps": 0 }],
+  "notes": "Erode (Tamil Nadu), Nizamabad (Telangana)."
+}

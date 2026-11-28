@@ -1,0 +1,16 @@
+# Flutter / Dart
+.dart_tool/
+.packages
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+*.iml
+.idea/
+# Generated l10n (re-created by `flutter gen-l10n` / `flutter run`)
+lib/l10n/generated/
+# Native folders are generated with `flutter create` (see README) until the brand/app id is final
+/android/
+/ios/
+# Firebase native config (inside android/ios once generated)
+google-services.json
+GoogleService-Info.plist

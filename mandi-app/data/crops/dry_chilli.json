@@ -1,0 +1,20 @@
+{
+  "id": "dry_chilli",
+  "names": { "en": "Dry chilli", "kn": "ಒಣ ಮೆಣಸಿನಕಾಯಿ", "hi": "सूखी लाल मिर्च", "ta": "காய்ந்த மிளகாய்", "te": "ఎండు మిరపకాయ" },
+  "agmarknetCommodity": "Dry Chillies",
+  "rateUnit": "quintal",
+  "weightUnit": "kg",
+  "packaging": { "unit": "bag", "defaultTareKgPerBag": 0.5 },
+  "grades": [
+    { "id": "byadgi_dabbi", "names": { "en": "Byadgi Dabbi" } },
+    { "id": "byadgi_kaddi", "names": { "en": "Byadgi Kaddi" } },
+    { "id": "teja", "names": { "en": "Teja" } },
+    { "id": "sannam_334", "names": { "en": "Sannam (334)" } }
+  ],
+  "qualityFields": [
+    { "id": "moisturePct", "type": "percent", "names": { "en": "Moisture %" } },
+    { "id": "discolouredPct", "type": "percent", "names": { "en": "Discoloured %" } }
+  ],
+  "defaultDeductions": [{ "code": "commission", "type": "percent", "valueBps": 0 }],
+  "notes": "Byadgi (Karnataka), Guntur (Andhra Pradesh), Warangal (Telangana)."
+}
