@@ -1,5 +1,5 @@
 {
-  "name": "mandi-app-functions",
+  "name": "tulaa-functions",
   "private": true,
   "description": "Trusted server-side logic: ledger, plan limits, activation codes, GST invoices, market prices, reminders",
   "main": "lib/index.js",

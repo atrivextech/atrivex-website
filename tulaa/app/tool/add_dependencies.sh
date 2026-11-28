@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Adds the app's packages at the latest versions compatible with your Flutter SDK.
-# Run from mandi-app/app:  bash tool/add_dependencies.sh
+# Run from tulaa/app:  bash tool/add_dependencies.sh
 set -euo pipefail
 
 flutter pub add \

@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mandi_app/core/format/money.dart';
-import 'package:mandi_app/features/market_rates/geo.dart';
-import 'package:mandi_app/features/market_rates/sample_markets.dart';
+import 'package:tulaa/core/format/money.dart';
+import 'package:tulaa/features/market_rates/geo.dart';
+import 'package:tulaa/features/market_rates/sample_markets.dart';
 
 void main() {
   test('Indian currency grouping', () {

@@ -1,5 +1,5 @@
 {
-  "name": "mandi-app-rules-tests",
+  "name": "tulaa-rules-tests",
   "private": true,
   "type": "module",
   "description": "Security-rules tests against the Firestore emulator (needs Java).",

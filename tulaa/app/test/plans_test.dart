@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mandi_app/core/config/plans.dart';
+import 'package:tulaa/core/config/plans.dart';
 
 void main() {
   final now = DateTime.utc(2026, 11, 28, 6);

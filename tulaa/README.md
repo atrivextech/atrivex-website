@@ -1,4 +1,6 @@
-# Mandi App (working title: **Tulaa**)
+# Tulaa
+
+**Every kilo, every rupee — balanced.**
 
 A multilingual digital *khata* for agricultural traders (mandis) and the farmers they work with.
 It covers the whole loop that today lives in paper books:
@@ -13,14 +15,14 @@ Built by Atrivex Tech. Starts with arecanut (Karnataka) and grows to any crop th
 - **Backend:** Firebase (Auth, Firestore, Cloud Functions, Storage, FCM), region `asia-south1` (Mumbai)
 - **Pricing:** Free / Basic ₹499 pm / Premium ₹999 pm · yearly codes ₹4,999 / ₹9,999 — **all prices include 18% GST**
 
-> The brand name is not final. See [docs/NAMING.md](docs/NAMING.md). The name lives in one place
-> (`app/lib/core/config/brand.dart` + `appName` in the ARB files + `functions/src/config/brand.ts`),
-> so renaming is a small change. The folder / Dart package (`mandi_app`) is intentionally brand-neutral.
+> **Name: Tulaa** (ತುಲಾ · तुला · துலா · తుల), a weighing scale, and the balance of an account.
+> App ID `com.atrivex.tulaa`, activation codes `TULA-…`. Brand sheet, taglines in 5 languages and store
+> listing text are in [docs/NAMING.md](docs/NAMING.md).
 
 ## Folder layout
 
 ```
-mandi-app/
+tulaa/
 ├── README.md                 ← you are here
 ├── docs/
 │   ├── NAMING.md             brand name shortlist (5-language check)
@@ -69,21 +71,22 @@ mandi-app/
 The repo only contains `lib/`, config and assets. Create the platform folders without touching them:
 
 ```bash
-cd mandi-app/app
-flutter create . --org com.atrivex --project-name mandi_app --platforms android,ios
+cd tulaa/app
+flutter create . --org com.atrivex --project-name tulaa --platforms android,ios
+# → Android applicationId / iOS bundle id: com.atrivex.tulaa (cannot change after the first store upload)
 ```
 
 ### 3. Add packages (resolves the latest compatible versions)
 
 ```bash
-cd mandi-app/app
+cd tulaa/app
 bash tool/add_dependencies.sh
 ```
 
 ### 4. Connect Firebase
 
 ```bash
-cd mandi-app/app
+cd tulaa/app
 flutterfire configure --project <your-firebase-project-id>
 ```
 
@@ -95,7 +98,7 @@ Storage, Cloud Messaging, App Check. Switch the project to the **Blaze** plan
 ### 5. Run
 
 ```bash
-cd mandi-app/app
+cd tulaa/app
 flutter gen-l10n
 flutter run
 ```
@@ -103,19 +106,19 @@ flutter run
 ### 6. Cloud Functions and security rules
 
 ```bash
-cd mandi-app/functions
+cd tulaa/functions
 npm install
 npm test
 ```
 
 ```bash
-cd mandi-app/rules-tests
+cd tulaa/rules-tests
 npm install
 npm test
 ```
 
 ```bash
-cd mandi-app
+cd tulaa
 firebase deploy --only functions,firestore,storage
 ```
 
@@ -146,4 +149,4 @@ reading from Firestore, Excel export.
 > `package:material_ui/material_ui.dart` and uses `GlobalMaterialLocalizations.delegates` from it.
 
 > This folder lives inside the website repo for now. When the app gets its own repository,
-> move it with `git subtree split --prefix=mandi-app` to keep history.
+> move it with `git subtree split --prefix=tulaa` to keep history.

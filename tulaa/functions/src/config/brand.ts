@@ -1,9 +1,10 @@
 /**
- * Brand + seller details. The product name is not final (see docs/NAMING.md):
- * change it here, in app/lib/core/config/brand.dart and in the ARB files.
+ * Brand + seller details. Final name: Tulaa (brand sheet in docs/NAMING.md).
+ * Keep in sync with app/lib/core/config/brand.dart and the ARB files.
  */
 export const BRAND = {
   name: 'Tulaa',
+  tagline: 'Every kilo, every rupee — balanced.',
   /** Prefix printed on activation codes, e.g. TULA-P12-7KQ4-X9MP. */
   codePrefix: 'TULA',
 } as const;

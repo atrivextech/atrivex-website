@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:mandi_app/app.dart';
-import 'package:mandi_app/core/locale/locale_controller.dart';
+import 'package:tulaa/app.dart';
+import 'package:tulaa/core/locale/locale_controller.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
