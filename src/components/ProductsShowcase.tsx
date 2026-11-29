@@ -5,6 +5,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { products } from '@/lib/products'
 import { useLanguage } from '@/contexts/LanguageContext'
+import PlatformBadges from './PlatformBadges'
 
 const statusColors = {
   live: 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400',
@@ -85,6 +86,7 @@ export default function ProductsShowcase() {
                         </span>
                       ))}
                     </div>
+                    <PlatformBadges platforms={product.platforms} className="mt-4" />
                   </div>
                 </div>
               </Link>

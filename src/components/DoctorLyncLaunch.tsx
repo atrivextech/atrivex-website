@@ -4,7 +4,7 @@ import { motion } from 'framer-motion'
 import Image from 'next/image'
 import Link from 'next/link'
 import { FiArrowRight, FiCheck, FiExternalLink, FiGlobe, FiSmartphone } from 'react-icons/fi'
-import { FaGooglePlay } from 'react-icons/fa'
+import { FaApple, FaGooglePlay } from 'react-icons/fa'
 import { featuredProduct } from '@/lib/products'
 import { useLanguage } from '@/contexts/LanguageContext'
 import PhoneMockup from './PhoneMockup'
@@ -103,13 +103,16 @@ export default function DoctorLyncLaunch() {
             </Link>
           </div>
 
-          <div className="mt-8 flex items-center gap-5 text-sm text-blue-200/70">
+          <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-blue-200/70">
             <span>{t.launch.availableOn}</span>
             <span className="inline-flex items-center gap-1.5">
               <FiGlobe size={14} /> {t.launch.web}
             </span>
             <span className="inline-flex items-center gap-1.5">
               <FiSmartphone size={14} /> {t.launch.android}
+            </span>
+            <span className="inline-flex items-center gap-1.5 text-blue-200/50">
+              <FaApple size={14} /> iOS · {t.products.statusComingSoon}
             </span>
           </div>
         </motion.div>

@@ -127,6 +127,7 @@ const en = {
     milestone3: 'AtriVex Technology Pvt. Ltd. officially incorporated in Bengaluru (March 2026)',
     milestone4: 'AtriEstates and AtriWork published on Google Play as live AtriVex products',
     milestone5: 'October 2026 — DoctorLync, our clinic management platform, launches on the web and Google Play',
+    milestone6: 'November 2026 — CropYard, Coffer and CrowdPulse in final testing for iOS and Android; DoctorLync coming to iPhone',
     theTeam: 'The Team',
     teamTitle: 'Founded by Three',
     teamRole: 'Co-Founders',

@@ -4,6 +4,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { products } from '@/lib/products'
 import { useLanguage } from '@/contexts/LanguageContext'
+import PlatformBadges from './PlatformBadges'
 
 export default function ProductsPageContent() {
   const { t } = useLanguage()
@@ -67,6 +68,8 @@ export default function ProductsPageContent() {
                   <p className="text-gray-600 dark:text-gray-400 text-sm leading-relaxed mb-6 flex-1">
                     {product.description}
                   </p>
+
+                  <PlatformBadges platforms={product.platforms} className="mb-4" />
 
                   <div className="flex flex-wrap gap-1.5 mb-4">
                     {product.techStack.map((tech) => (

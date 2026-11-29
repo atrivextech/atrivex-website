@@ -129,6 +129,7 @@ const kn: Translations = {
     milestone3: 'ಅಟ್ರಿವೆಕ್ಸ್ ಟೆಕ್ನಾಲಜಿ ಪ್ರೈ. ಲಿ. ಬೆಂಗಳೂರಿನಲ್ಲಿ ಅಧಿಕೃತವಾಗಿ ನೋಂದಣಿ (ಮಾರ್ಚ್ 2026)',
     milestone4: 'ತ್ವರಿತ ಉತ್ಪನ್ನ ಅಭಿವೃದ್ಧಿ ಪ್ರಾರಂಭ — 5 ಉದ್ಯಮಗಳಲ್ಲಿ 7 ಉತ್ಪನ್ನಗಳು',
     milestone5: 'ಅಕ್ಟೋಬರ್ 2026 — ನಮ್ಮ ಕ್ಲಿನಿಕ್ ನಿರ್ವಹಣಾ ವೇದಿಕೆ DoctorLync ವೆಬ್ ಮತ್ತು Google Play ನಲ್ಲಿ ಬಿಡುಗಡೆ',
+    milestone6: 'ನವೆಂಬರ್ 2026 — CropYard, Coffer ಮತ್ತು CrowdPulse iOS ಹಾಗೂ Android ಗಾಗಿ ಅಂತಿಮ ಪರೀಕ್ಷೆಯಲ್ಲಿ; DoctorLync ಶೀಘ್ರದಲ್ಲಿ iPhone ಗೆ',
     theTeam: 'ತಂಡ',
     teamTitle: 'ಮೂವರಿಂದ ಸ್ಥಾಪಿತ',
     teamRole: 'ಸಹ-ಸಂಸ್ಥಾಪಕರು',

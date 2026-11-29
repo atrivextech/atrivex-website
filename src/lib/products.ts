@@ -1,4 +1,9 @@
-import { FiActivity, FiShield, FiBookOpen, FiHome, FiBriefcase, FiSearch, FiTool } from 'react-icons/fi'
+import { FiActivity, FiShield, FiBookOpen, FiHome, FiBriefcase, FiSearch, FiTool, FiSun, FiCreditCard, FiMapPin } from 'react-icons/fi'
+
+export type PlatformName = 'Web' | 'Android' | 'iOS'
+
+/** Where a product can be used, and whether that platform is public yet. */
+export type Platform = { name: PlatformName; status: 'live' | 'coming-soon' }
 
 export type Product = {
   slug: string
@@ -17,6 +22,8 @@ export type Product = {
   playStoreUrl?: string
   launchDate?: string
   screenshots?: { src: string; alt: string }[]
+  platforms?: Platform[]
+  privacyUrl?: string
 }
 
 export const products: Product[] = [
@@ -49,6 +56,11 @@ export const products: Product[] = [
     externalLabel: 'Visit doctorlync.com',
     playStoreUrl: 'https://play.google.com/store/apps/details?id=com.atrivex.doctorlync',
     launchDate: 'October 2026',
+    platforms: [
+      { name: 'Web', status: 'live' },
+      { name: 'Android', status: 'live' },
+      { name: 'iOS', status: 'coming-soon' },
+    ],
     screenshots: [
       { src: '/images/products/doctorlync/01-dashboard.webp', alt: 'DoctorLync dashboard showing today\'s appointments' },
       { src: '/images/products/doctorlync/02-consult.webp', alt: 'DoctorLync consultation screen' },
@@ -101,6 +113,7 @@ export const products: Product[] = [
     status: 'live',
     category: 'Workforce',
     playStoreUrl: 'https://play.google.com/store/apps/details?id=com.atrivex.atriwork',
+    platforms: [{ name: 'Android', status: 'live' }],
   },
   {
     slug: 'atrivault',
@@ -168,6 +181,87 @@ export const products: Product[] = [
     status: 'live',
     category: 'Real Estate',
     playStoreUrl: 'https://play.google.com/store/apps/details?id=com.atrivex.atriestates',
+    platforms: [{ name: 'Android', status: 'live' }],
+  },
+  {
+    slug: 'cropyard',
+    name: 'CropYard',
+    tagline: 'Mandi Khata & Market Rates',
+    description: 'The digital khata for agricultural traders (mandis) and their farmers — advances, crop bills, interest and market rates, in five languages.',
+    longDescription: 'CropYard replaces the paper books that mandis run on today. It covers the whole loop: advances to farmers, produce received by grade, deductions, interest the way mandis quote it, settlement bills and balances — plus cheques and promissory notes, court-hearing reminders, cash book and day close, and godown stock. Farmers get their own free view to see their balance, confirm entries and check market rates near them. Built for arecanut traders in Karnataka first, and for any crop through crop templates. Available in Kannada, Hindi, English, Tamil and Telugu.',
+    icon: FiSun,
+    logo: '/images/products/cropyard.png',
+    features: [
+      'Farmer accounts: advances, repayments & balances',
+      'Produce received by grade, weight, moisture & rate',
+      'Settlement bills shared on WhatsApp, as PDF or printed',
+      'Interest per ₹100 per month, interest-free days & penalty rate',
+      'Cheques, promissory notes & court-hearing reminders',
+      'Cash book, day close, expenses & Excel export',
+      'Staff permissions to keep ID cards and court cases private',
+      'Free farmer app: balance, statement & market rates',
+      'Kannada, Hindi, English, Tamil & Telugu',
+    ],
+    techStack: ['Flutter', 'Firebase', 'Cloud Functions', 'Firestore'],
+    status: 'coming-soon',
+    category: 'Agriculture',
+    platforms: [
+      { name: 'Android', status: 'coming-soon' },
+      { name: 'iOS', status: 'coming-soon' },
+    ],
+    privacyUrl: '/cropyard/privacy',
+  },
+  {
+    slug: 'coffer',
+    name: 'Coffer',
+    tagline: 'Every Company Rupee, Accounted For',
+    description: 'Business expense tracking for multi-partner companies — bank, card, cash box, manager advances and partners\' own pockets, with Excel and PDF for the accountant.',
+    longDescription: 'Coffer keeps track of every rupee a business spends, whoever paid and however they paid. Built for factories, workshops, startups and traders run by two or more partners, with managers and staff who spend company money every day. Snap the bill and Coffer reads the amount, date, shop and GSTIN on the phone; no bill means a reason, a signature, the time and place, and a printed cash voucher. Partner spending is shared by ownership, and Coffer suggests the fewest payments to settle up. It works offline and syncs when the network returns.',
+    icon: FiCreditCard,
+    logo: '/images/products/coffer.png',
+    features: [
+      'Log an expense in seconds: snap the bill or speak it',
+      'Money sources: bank, card, cash box, advances & partner pockets',
+      'No bill? Reason, signature, GPS & printed cash voucher',
+      'Partner settle-up by ownership share, with fewest payments',
+      'Approvals for large or bill-less staff entries',
+      'Accountant exports: Excel & PDF register',
+      'Month close so nothing changes after the books are done',
+      'Works offline; multi-company & multi-currency',
+    ],
+    techStack: ['Flutter', 'Firebase', 'Firestore', 'ML Kit'],
+    status: 'coming-soon',
+    category: 'Finance',
+    platforms: [
+      { name: 'Android', status: 'coming-soon' },
+      { name: 'iOS', status: 'coming-soon' },
+    ],
+  },
+  {
+    slug: 'crowdpulse',
+    name: 'CrowdPulse',
+    tagline: 'Know Before You Go',
+    description: 'Live and predicted crowd levels for places you want to visit, with a demand marketplace that helps nearby venues fill quiet hours.',
+    longDescription: 'CrowdPulse tells travellers how busy a place is now and how busy it will be later, so they can pick the right time to go. Crowd levels come from a model built on venue patterns, weekends, public holidays and weather, refined by reports from users and venues — no tracking of people. Businesses use the web dashboard to reach nearby visitors with offers during quiet hours. Available in 23 languages, with data export and deletion built in.',
+    icon: FiMapPin,
+    logo: '/images/products/crowdpulse.png',
+    features: [
+      'Live and predicted crowd levels by hour',
+      'Best time to visit, with crowd alerts',
+      'Crowd reports from visitors and venues',
+      'Weather-aware forecasts for outdoor places',
+      'Offers and bookings from nearby venues',
+      'Business dashboard for venues and advertisers',
+      '23 languages, including right-to-left',
+      'Privacy first: no raw location history stored',
+    ],
+    techStack: ['Flutter', 'NestJS', 'Next.js', 'PostgreSQL', 'AWS'],
+    status: 'coming-soon',
+    category: 'Travel',
+    platforms: [
+      { name: 'Android', status: 'coming-soon' },
+      { name: 'iOS', status: 'coming-soon' },
+    ],
   },
   {
     slug: 'bizos',

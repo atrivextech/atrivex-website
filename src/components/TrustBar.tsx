@@ -9,6 +9,8 @@ const industries = [
   { name: 'Education', emoji: '🎓' },
   { name: 'Enterprise', emoji: '🏢' },
   { name: 'Fintech', emoji: '💳' },
+  { name: 'Agriculture', emoji: '🌾' },
+  { name: 'Travel', emoji: '✈️' },
 ]
 
 export default function TrustBar() {

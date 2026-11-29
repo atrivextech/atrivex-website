@@ -129,6 +129,7 @@ const de: Translations = {
     milestone3: 'AtriVex Technology Pvt. Ltd. offiziell in Bengaluru gegründet (März 2026)',
     milestone4: 'Schnelle Produktentwicklung beginnt — 7 Produkte in 5 Branchen',
     milestone5: 'Oktober 2026 — DoctorLync, unsere Plattform für Praxisverwaltung, startet im Web und bei Google Play',
+    milestone6: 'November 2026 — CropYard, Coffer und CrowdPulse in der finalen Testphase für iOS und Android; DoctorLync bald für das iPhone',
     theTeam: 'Das Team',
     teamTitle: 'Gegründet von Dreien',
     teamRole: 'Mitgründer',

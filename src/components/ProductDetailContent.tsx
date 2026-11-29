@@ -8,6 +8,7 @@ import { notFound } from 'next/navigation'
 import { FaGooglePlay } from 'react-icons/fa'
 import { FiExternalLink } from 'react-icons/fi'
 import PhoneMockup from './PhoneMockup'
+import PlatformBadges from './PlatformBadges'
 
 const statusColors: Record<string, string> = {
   live: 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400',
@@ -77,6 +78,7 @@ export default function ProductDetailContent({ slug }: { slug: string }) {
                 {product.launchDate && (
                   <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">Launched {product.launchDate}</p>
                 )}
+                <PlatformBadges platforms={product.platforms} className="mt-4" />
               </div>
             </div>
 
@@ -175,6 +177,14 @@ export default function ProductDetailContent({ slug }: { slug: string }) {
                 </Link>
               )}
             </div>
+
+            {product.privacyUrl && (
+              <p className="mt-6 text-center text-sm text-gray-500 dark:text-gray-400">
+                <Link href={product.privacyUrl} className="hover:text-primary-600 hover:underline">
+                  {product.name} privacy policy
+                </Link>
+              </p>
+            )}
           </div>
         </div>
       </div>

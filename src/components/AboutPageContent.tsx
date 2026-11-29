@@ -23,6 +23,7 @@ export default function AboutPageContent() {
     { year: '2026', event: t.about.milestone3 },
     { year: '2026', event: t.about.milestone4, links: PUBLISHED_APP_LINKS },
     { year: '2026', event: t.about.milestone5, links: DOCTORLYNC_LINKS },
+    { year: '2026', event: t.about.milestone6 },
   ]
 
   return (
