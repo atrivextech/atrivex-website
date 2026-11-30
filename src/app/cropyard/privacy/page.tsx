@@ -35,7 +35,8 @@ export default function CropYardPrivacyPage() {
               <li><strong>Account:</strong> your mobile number (for OTP sign-in), name, chosen language and device notification token.</li>
               <li><strong>Mandi details:</strong> business name, village, district, state, GSTIN (optional), staff names and mobile numbers.</li>
               <li><strong>Farmer records entered by a mandi:</strong> name, mobile number, village, guarantor, the last 4 digits and a photo of a masked ID card, advances, repayments, crop deliveries and bills, interest, cheques/promissory notes and court-case details.</li>
-              <li><strong>Location:</strong> approximate location, only when you tap &quot;Use my location&quot;, to find nearby markets. It is used on your phone and is <strong>not stored</strong>.</li>
+              <li><strong>Location:</strong> approximate location, only when you tap &quot;Use my location&quot; (market rates) or &quot;Fill from my location&quot; (mandi setup), to find your district and fill in the village, district and state. Your phone&apos;s own map service turns it into place names; the location itself is <strong>not stored and not sent to us</strong>. Only the place names you choose to save become part of your mandi details.</li>
+              <li><strong>Market rates:</strong> the app fetches public mandi prices directly from the Government of India&apos;s open data portal (data.gov.in). The request contains only the state name, no personal data.</li>
               <li><strong>Crash reports:</strong> technical data when the app crashes, not linked to your identity.</li>
             </ul>
             <p>We do not collect full Aadhaar numbers, contacts, SMS messages or advertising identifiers, and we do not track you across other apps.</p>
