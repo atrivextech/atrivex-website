@@ -20,6 +20,7 @@ export type Product = {
   externalUrl?: string
   externalLabel?: string
   playStoreUrl?: string
+  appStoreUrl?: string
   launchDate?: string
   screenshots?: { src: string; alt: string }[]
   platforms?: Platform[]
@@ -31,8 +32,8 @@ export const products: Product[] = [
     slug: 'doctorlync',
     name: 'DoctorLync',
     tagline: 'Clinic Management, Simplified',
-    description: 'Appointments, prescriptions, lab results, billing and video consultations in one platform — built for Indian clinics. Now live on the web and Google Play.',
-    longDescription: 'DoctorLync replaces the patchwork of WhatsApp groups, paper prescriptions, spreadsheets and desktop billing programs that most clinics run on today. A single doctor can set it up in an afternoon; a multi-doctor practice or small hospital can grow into it with separate calendars, a shared front desk, and role-based access for reception, billing, lab and helpers. Patients use the same Android app to book with their clinic, join video consultations and keep their prescriptions. Every plan starts with a 15-day free trial.',
+    description: 'Appointments, prescriptions, lab results, billing and video consultations in one platform — built for Indian clinics. Now live on the web, Google Play and the App Store.',
+    longDescription: 'DoctorLync replaces the patchwork of WhatsApp groups, paper prescriptions, spreadsheets and desktop billing programs that most clinics run on today. A single doctor can set it up in an afternoon; a multi-doctor practice or small hospital can grow into it with separate calendars, a shared front desk, and role-based access for reception, billing, lab and helpers. Patients use the same mobile app, on Android or iPhone, to book with their clinic, join video consultations and keep their prescriptions. Every plan starts with a 15-day free trial.',
     icon: FiActivity,
     logo: '/images/products/doctorlync.png',
     features: [
@@ -44,7 +45,7 @@ export const products: Product[] = [
       'Billing, dues, expenses & day-end cash',
       'Video consultations',
       'DLT-registered SMS & email reminders',
-      'Android app for clinic staff and patients',
+      'Android & iPhone apps for clinic staff and patients',
       'Multi-doctor, multi-branch & role-based access',
       'Stock, recalls & follow-up reminders',
       'Analytics with Excel export & end-of-day summary',
@@ -55,11 +56,12 @@ export const products: Product[] = [
     externalUrl: 'https://doctorlync.com',
     externalLabel: 'Visit doctorlync.com',
     playStoreUrl: 'https://play.google.com/store/apps/details?id=com.atrivex.doctorlync',
+    appStoreUrl: 'https://apps.apple.com/app/doctorlync/id6835937809',
     launchDate: 'October 2026',
     platforms: [
       { name: 'Web', status: 'live' },
       { name: 'Android', status: 'live' },
-      { name: 'iOS', status: 'coming-soon' },
+      { name: 'iOS', status: 'live' },
     ],
     screenshots: [
       { src: '/images/products/doctorlync/01-dashboard.webp', alt: 'DoctorLync dashboard showing today\'s appointments' },
@@ -162,8 +164,8 @@ export const products: Product[] = [
     slug: 'atriestate',
     name: 'AtriEstates',
     tagline: 'Real Estate Made Digital',
-    description: 'Published Android app for property listing, virtual tours, document management, and real estate transaction tracking.',
-    longDescription: 'AtriEstates brings the entire property buying and selling journey online. Agents list properties with photos and virtual tours, buyers browse and shortlist, documents are managed securely, and transactions are tracked from offer to registration. The Android app is now published on Google Play for the Indian real estate market.',
+    description: 'Published on Google Play and the App Store for property listing, virtual tours, document management, and real estate transaction tracking.',
+    longDescription: 'AtriEstates brings the entire property buying and selling journey online. Agents list properties with photos and virtual tours, buyers browse and shortlist, documents are managed securely, and transactions are tracked from offer to registration. The app is published on Google Play and the App Store for the Indian real estate market.',
     icon: FiHome,
     logo: '/images/products/atriestate.png',
     features: [
@@ -175,13 +177,17 @@ export const products: Product[] = [
       'EMI calculator & financial planning',
       'Area & locality insights',
       'Agent performance dashboard',
-      'Android app published on Google Play',
+      'Android & iPhone apps on Google Play and the App Store',
     ],
     techStack: ['Next.js', 'Flutter', 'Node.js', 'PostgreSQL', 'AWS'],
     status: 'live',
     category: 'Real Estate',
     playStoreUrl: 'https://play.google.com/store/apps/details?id=com.atrivex.atriestates',
-    platforms: [{ name: 'Android', status: 'live' }],
+    appStoreUrl: 'https://apps.apple.com/app/atriestates/id6839239502',
+    platforms: [
+      { name: 'Android', status: 'live' },
+      { name: 'iOS', status: 'live' },
+    ],
   },
   {
     slug: 'cropyard',

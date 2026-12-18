@@ -14,6 +14,11 @@ const DOCTORLYNC_LINKS = [
   { label: 'DoctorLync on Google Play', href: 'https://play.google.com/store/apps/details?id=com.atrivex.doctorlync' },
 ]
 
+const APP_STORE_LINKS = [
+  { label: 'DoctorLync on the App Store', href: 'https://apps.apple.com/app/doctorlync/id6835937809' },
+  { label: 'AtriEstates on the App Store', href: 'https://apps.apple.com/app/atriestates/id6839239502' },
+]
+
 export default function AboutPageContent() {
   const { t } = useLanguage()
 
@@ -24,6 +29,7 @@ export default function AboutPageContent() {
     { year: '2026', event: t.about.milestone4, links: PUBLISHED_APP_LINKS },
     { year: '2026', event: t.about.milestone5, links: DOCTORLYNC_LINKS },
     { year: '2026', event: t.about.milestone6 },
+    { year: '2026', event: t.about.milestone7, links: APP_STORE_LINKS },
   ]
 
   return (

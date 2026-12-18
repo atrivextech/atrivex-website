@@ -94,6 +94,17 @@ export default function DoctorLyncLaunch() {
                 {t.launch.googlePlay}
               </a>
             )}
+            {product.appStoreUrl && (
+              <a
+                href={product.appStoreUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-white/10 px-6 py-3 font-semibold text-white ring-1 ring-inset ring-white/20 transition hover:bg-white/15 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              >
+                <FaApple size={16} />
+                {t.launch.appStore}
+              </a>
+            )}
             <Link
               href={`/products/${product.slug}`}
               className="inline-flex items-center justify-center gap-2 px-2 py-3 font-medium text-blue-100 transition hover:text-white"
@@ -111,8 +122,8 @@ export default function DoctorLyncLaunch() {
             <span className="inline-flex items-center gap-1.5">
               <FiSmartphone size={14} /> {t.launch.android}
             </span>
-            <span className="inline-flex items-center gap-1.5 text-blue-200/50">
-              <FaApple size={14} /> iOS · {t.products.statusComingSoon}
+            <span className="inline-flex items-center gap-1.5">
+              <FaApple size={14} /> {t.launch.ios}
             </span>
           </div>
         </motion.div>

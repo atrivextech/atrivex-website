@@ -5,7 +5,7 @@ import Image from 'next/image'
 import { getProductBySlug } from '@/lib/products'
 import { useLanguage } from '@/contexts/LanguageContext'
 import { notFound } from 'next/navigation'
-import { FaGooglePlay } from 'react-icons/fa'
+import { FaApple, FaGooglePlay } from 'react-icons/fa'
 import { FiExternalLink } from 'react-icons/fi'
 import PhoneMockup from './PhoneMockup'
 import PlatformBadges from './PlatformBadges'
@@ -29,13 +29,16 @@ export default function ProductDetailContent({ slug }: { slug: string }) {
     beta: t.products.statusBeta,
     'coming-soon': t.products.statusComingSoon,
   }
-  const hasLiveLinks = Boolean(product.externalUrl || product.playStoreUrl)
+  const hasLiveLinks = Boolean(product.externalUrl || product.playStoreUrl || product.appStoreUrl)
+  const stores = [product.playStoreUrl && 'Google Play', product.appStoreUrl && 'the App Store']
+    .filter(Boolean)
+    .join(' and ')
   const ctaDescription = hasLiveLinks
-    ? product.externalUrl && product.playStoreUrl
-      ? `${product.name} is live — sign up on the web or install the Android app from Google Play.`
+    ? product.externalUrl && stores
+      ? `${product.name} is live — sign up on the web or install the app from ${stores}.`
       : product.externalUrl
         ? `${product.name} is live and ready to use.`
-        : `${product.name} is now available to install from Google Play.`
+        : `${product.name} is now available to install from ${stores}.`
     : product.status === 'coming-soon'
       ? t.products.waitlistDesc
       : t.products.demoDesc
@@ -165,6 +168,21 @@ export default function ProductDetailContent({ slug }: { slug: string }) {
                     >
                       <FaGooglePlay size={16} />
                       View on Google Play
+                    </a>
+                  )}
+                  {product.appStoreUrl && (
+                    <a
+                      href={product.appStoreUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className={
+                        product.externalUrl || product.playStoreUrl
+                          ? 'inline-flex items-center justify-center gap-2 rounded-xl border border-gray-300 bg-white px-8 py-3 text-gray-900 hover:bg-gray-50 transition font-semibold dark:border-gray-600 dark:bg-gray-900 dark:text-white dark:hover:bg-gray-800'
+                          : 'inline-flex items-center justify-center gap-2 rounded-xl bg-primary-600 px-8 py-3 text-white hover:bg-primary-700 transition font-semibold'
+                      }
+                    >
+                      <FaApple size={16} />
+                      View on the App Store
                     </a>
                   )}
                 </div>
